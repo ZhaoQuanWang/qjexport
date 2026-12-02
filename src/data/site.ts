@@ -8,7 +8,7 @@ export const brand = {
   nameEn: 'QINGDAO QUANJING INTERNATIONAL TRADE CO., LTD.',
   nameEnShort: 'QUANJING INTERNATIONAL TRADE',
   shortName: '瑔璟国际贸易',
-  logo: '/images/brand/logo-mark.png',
+  logo: `${import.meta.env.BASE_URL}images/brand/logo-mark.webp`,
   slogan: '中国好车，驶向世界',
   description: '专业汽车出口服务商，为全球客户提供新车、二手车、摩托车、商用车及配件的一站式采购与出口解决方案。',
 }
@@ -24,13 +24,13 @@ export const navItems = [
 ]
 
 export const hero = {
-  images: ['/images/hero/hero-01.png', '/images/hero/hero-02.png'],
+  images: [`${import.meta.env.BASE_URL}images/hero/hero-01.webp`, `${import.meta.env.BASE_URL}images/hero/hero-02.webp`],
   title: '让每一辆车，安全抵达世界任何角落',
   subtitle: '新车 · 二手车 · 摩托车 · 商用车 —— 一站式采购、检测、报关、物流服务',
 }
 
 export const about = {
-  images: ['/images/company/company-01.png', '/images/company/company-02.png'],
+  images: [`${import.meta.env.BASE_URL}images/company/company-01.webp`, `${import.meta.env.BASE_URL}images/company/company-02.webp`],
   title: '关于我们',
   paragraphs: [
     '我们深耕汽车出口领域多年，业务覆盖东南亚、中东、非洲、俄罗斯及中亚、南美等市场，为海外经销商、进口商及个人买家提供可靠的车辆与配件供应。',
@@ -91,10 +91,10 @@ export const carCategories: CarCategory[] = [
     name: '新车',
     desc: '原厂正品，品质保障，最新车型一站选购。',
     images: [
-      '/images/cars/new/new-01.png',
-      '/images/cars/new/new-02.png',
-      '/images/cars/new/new-03.png',
-      '/images/cars/new/new-04.png',
+      `${import.meta.env.BASE_URL}images/cars/new/new-01.webp`,
+      `${import.meta.env.BASE_URL}images/cars/new/new-02.webp`,
+      `${import.meta.env.BASE_URL}images/cars/new/new-03.webp`,
+      `${import.meta.env.BASE_URL}images/cars/new/new-04.webp`,
     ],
   },
   {
@@ -102,10 +102,10 @@ export const carCategories: CarCategory[] = [
     name: '二手车',
     desc: '严格车况检测，价格透明，高性价比之选。',
     images: [
-      '/images/cars/used/used-01.png',
-      '/images/cars/used/used-02.png',
-      '/images/cars/used/used-03.png',
-      '/images/cars/used/used-04.png',
+      `${import.meta.env.BASE_URL}images/cars/used/used-01.webp`,
+      `${import.meta.env.BASE_URL}images/cars/used/used-02.webp`,
+      `${import.meta.env.BASE_URL}images/cars/used/used-03.webp`,
+      `${import.meta.env.BASE_URL}images/cars/used/used-04.webp`,
     ],
   },
   {
@@ -113,9 +113,9 @@ export const carCategories: CarCategory[] = [
     name: '摩托车',
     desc: '涵盖街车、跑车与越野车型，满足多样需求。',
     images: [
-      '/images/cars/motorcycle/moto-01.png',
-      '/images/cars/motorcycle/moto-02.png',
-      '/images/cars/motorcycle/moto-03.png',
+      `${import.meta.env.BASE_URL}images/cars/motorcycle/moto-01.webp`,
+      `${import.meta.env.BASE_URL}images/cars/motorcycle/moto-02.webp`,
+      `${import.meta.env.BASE_URL}images/cars/motorcycle/moto-03.webp`,
     ],
   },
   {
@@ -123,9 +123,9 @@ export const carCategories: CarCategory[] = [
     name: '商用车',
     desc: '卡车、客车与工程车辆，助力海外商业运营。',
     images: [
-      '/images/cars/commercial/com-01.png',
-      '/images/cars/commercial/com-02.png',
-      '/images/cars/commercial/com-03.png',
+      `${import.meta.env.BASE_URL}images/cars/commercial/com-01.webp`,
+      `${import.meta.env.BASE_URL}images/cars/commercial/com-02.webp`,
+      `${import.meta.env.BASE_URL}images/cars/commercial/com-03.webp`,
     ],
   },
 ]
@@ -134,10 +134,10 @@ export const parts = {
   title: '汽车配件',
   desc: '原厂及优质副厂配件，覆盖主流车型，稳定供应、快速发运。',
   images: [
-    '/images/parts/parts-01.png',
-    '/images/parts/parts-02.png',
-    '/images/parts/parts-03.png',
-    '/images/parts/parts-04.png',
+    `${import.meta.env.BASE_URL}images/parts/parts-01.webp`,
+    `${import.meta.env.BASE_URL}images/parts/parts-02.webp`,
+    `${import.meta.env.BASE_URL}images/parts/parts-03.webp`,
+    `${import.meta.env.BASE_URL}images/parts/parts-04.webp`,
   ],
   items: [
     { name: '动力系统', desc: '发动机、变速箱及传动部件' },
@@ -152,19 +152,19 @@ export const news = [
     date: '2026-11-18',
     title: '中国汽车出口持续升温，新能源车型占比稳步提升',
     summary: '最新行业数据显示，中国汽车出口规模继续保持增长，新能源与智能化车型在海外市场接受度不断提高。',
-    image: '/images/news/news-01.png',
+    image: `${import.meta.env.BASE_URL}images/news/news-01.webp`,
   },
   {
     date: '2026-11-10',
     title: '跨境购车指南：出口流程中的文件与注意事项',
     summary: '从商业发票到提单、原产地证，一文梳理汽车出口各环节所需文件，帮助买家提前做好准备。',
-    image: '/images/news/news-02.png',
+    image: `${import.meta.env.BASE_URL}images/news/news-02.webp`,
   },
   {
     date: '2026-11-02',
     title: '二手车出口新规解读：检测与合规要求更新',
     summary: '解读最新二手车出口政策，重点关注车辆检测标准、手续合规与目的国准入要求。',
-    image: '/images/news/news-03.png',
+    image: `${import.meta.env.BASE_URL}images/news/news-03.webp`,
   },
 ]
 
@@ -190,11 +190,11 @@ export const contact = {
  * 「获取报价」弹窗与「联系我们」区块共用同一份数据。
  */
 export const qrCodes = [
-  { id: 'whatsapp', label: 'WhatsApp', image: '/images/qr/WhatsApp.jpg' },
-  { id: 'wechat', label: 'WeChat', image: '/images/qr/WeChat.jpg' },
-  { id: 'youtube', label: 'YouTube', image: '/images/qr/YouTube.jpg' },
-  { id: 'instagram', label: 'Instagram', image: '/images/qr/Instagram.jpg' },
-  { id: 'telegram', label: 'Telegram', image: '/images/qr/telegram.jpg' },
+  { id: 'whatsapp', label: 'WhatsApp', image: `${import.meta.env.BASE_URL}images/qr/WhatsApp.jpg` },
+  { id: 'wechat', label: 'WeChat', image: `${import.meta.env.BASE_URL}images/qr/WeChat.jpg` },
+  { id: 'youtube', label: 'YouTube', image: `${import.meta.env.BASE_URL}images/qr/YouTube.jpg` },
+  { id: 'instagram', label: 'Instagram', image: `${import.meta.env.BASE_URL}images/qr/Instagram.jpg` },
+  { id: 'telegram', label: 'Telegram', image: `${import.meta.env.BASE_URL}images/qr/telegram.jpg` },
 ]
 
 export const footer = {
