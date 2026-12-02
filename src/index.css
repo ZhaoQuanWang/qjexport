@@ -75,7 +75,10 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 88px;
+  }
+  @media (min-width: 1024px) {
+    html { scroll-padding-top: 104px; }
   }
   ::selection {
     background: rgba(37, 99, 235, 0.25);

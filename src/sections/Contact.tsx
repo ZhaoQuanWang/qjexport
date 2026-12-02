@@ -78,11 +78,11 @@ export function Contact() {
                       onClick={s.href === '#' ? openQr : undefined}
                       className="group flex items-center gap-3 rounded-md text-sm transition-colors hover:text-blue-600"
                     >
-                      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-50 text-blue-600">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600">
                         <Icon className="h-4 w-4" />
                       </span>
-                      <span className="font-medium text-slate-800">{s.label}</span>
-                      <span className="ml-auto truncate text-xs text-slate-500" dir="ltr">{s.value}</span>
+                      <span className="shrink-0 font-medium text-slate-800">{s.label}</span>
+                      <span className="ml-auto min-w-0 break-all text-right text-[11px] leading-tight text-slate-500" dir="ltr">{s.value}</span>
                     </a>
                   )
                 })}

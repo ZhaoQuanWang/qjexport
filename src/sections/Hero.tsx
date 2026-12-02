@@ -13,7 +13,7 @@ export function Hero() {
   ]
 
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
+    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-20 lg:pt-24">
       {/* 背景大图：柔和铺底 */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-[0.10]"
@@ -34,14 +34,14 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-10">
         {/* 左侧文案 */}
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-blue-700 shadow-sm backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
             {t.hero.badge}
           </span>
-          <h1 className="mt-7 text-4xl font-black leading-[1.18] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-7 text-4xl font-black leading-[1.18] tracking-tight text-slate-900 sm:text-5xl md:text-[2.6rem] lg:text-[3.4rem]">
             <span className="block">{t.hero.title1}</span>
             <span className="mt-1 block bg-gradient-to-r from-blue-700 via-blue-500 to-sky-500 bg-clip-text text-transparent">
               {t.hero.title2}
@@ -68,7 +68,7 @@ export function Hero() {
             </button>
           </div>
 
-          <div className="mt-14 grid max-w-lg grid-cols-3 gap-3 border-t border-slate-200/80 pt-7">
+          <div className="mt-10 grid max-w-lg grid-cols-2 gap-3 border-t border-slate-200/80 pt-6 sm:mt-14 sm:grid-cols-3 sm:pt-7">
             {features.map((f) => (
               <div key={f.label} className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 ring-1 ring-blue-100">
@@ -80,14 +80,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* 右侧主视觉卡片 */}
-        <div className="relative hidden lg:block">
+        {/* 右侧主视觉卡片：平板起显示，避免平板首屏右侧大片留白 */}
+        <div className="relative hidden md:block">
           <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-2xl shadow-blue-900/10">
             <div className="overflow-hidden rounded-xl">
               <img src={hero.images[0]} alt="出口车辆展示" className="aspect-[5/4] w-full object-cover" />
             </div>
           </div>
-          <div className="hero-data-card absolute -bottom-6 -left-8 flex items-center gap-3 rounded-xl border border-blue-100 bg-white/95 px-5 py-4 shadow-xl shadow-blue-900/10 backdrop-blur">
+          <div className="hero-data-card absolute -bottom-5 -left-3 flex items-center gap-3 rounded-xl border border-blue-100 bg-white/95 px-4 py-3 shadow-xl shadow-blue-900/10 backdrop-blur md:-left-5 md:px-5 md:py-4 lg:-left-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-600 text-white">
               <Globe2 className="h-5 w-5" />
             </span>
@@ -96,7 +96,7 @@ export function Hero() {
               <div className="mt-1 text-[11px] text-slate-500">{t.hero.statLabel}</div>
             </div>
           </div>
-          <div className="hero-cert absolute -right-4 -top-5 flex items-center gap-2 rounded-full border border-emerald-100 bg-white/95 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-lg shadow-blue-900/10 backdrop-blur">
+          <div className="hero-cert absolute -right-2 -top-4 flex items-center gap-2 rounded-full border border-emerald-100 bg-white/95 px-3 py-2 text-[11px] font-semibold text-slate-700 shadow-lg shadow-blue-900/10 backdrop-blur md:-right-4 md:-top-5 md:px-4 md:py-2.5 md:text-xs">
             <BadgeCheck className="h-4 w-4 text-emerald-500" />
             {t.hero.cert}
           </div>

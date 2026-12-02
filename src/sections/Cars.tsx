@@ -56,8 +56,8 @@ export function Cars() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                <span className="absolute bottom-3 left-3 translate-y-2 rounded-lg bg-blue-600 px-3 py-1 text-xs font-bold text-white opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-40 transition-opacity md:opacity-0 md:group-hover:opacity-100" />
+                <span className="absolute bottom-3 left-3 rounded-lg bg-blue-600 px-3 py-1 text-xs font-bold text-white md:translate-y-2 md:opacity-0 md:transition-all md:group-hover:translate-y-0 md:group-hover:opacity-100">
                   {t.cars.view}
                 </span>
               </div>

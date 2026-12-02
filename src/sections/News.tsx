@@ -11,7 +11,7 @@ export function News() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.news.eyebrow} title={t.news.title} desc={t.news.desc} />
 
-        <div className="mt-14 grid gap-7 md:grid-cols-3">
+        <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {news.map((item, i) => (
             <article key={i} className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-blue-500/50">
               <div className="aspect-[16/10] overflow-hidden">

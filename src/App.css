@@ -1,7 +1,10 @@
 /* 网站专用样式（全局基础样式在 index.css） */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 88px;
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 104px; }
 }
 
 ::selection {
