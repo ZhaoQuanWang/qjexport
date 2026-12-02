@@ -21,7 +21,8 @@ function detectInitial(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY) as Lang | null
     if (saved && translations[saved]) return saved
   } catch { /* ignore */ }
-  return 'zh'
+  // 面向海外客户，首次访问默认英文；用户手动切换后由 localStorage 记住选择
+  return 'en'
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -34,6 +35,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const rtl = languages.find((l) => l.code === lang)?.rtl ?? false
     document.documentElement.lang = lang
     document.documentElement.dir = rtl ? 'rtl' : 'ltr'
+    // 浏览器标签标题跟随语言：中文页用中文公司全称，其余语言一律用英文公司全称
+    document.title = lang === 'zh'
+      ? `青岛瑔璟国际贸易有限公司 · ${translations[lang].brand.slogan}`
+      : `Qingdao Quanjing International Trade Co., Ltd. · ${translations[lang].brand.slogan}`
     // 同步 URL 参数，方便分享指定语言版本的链接
     try {
       const url = new URL(window.location.href)

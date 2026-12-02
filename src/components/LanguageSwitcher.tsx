@@ -25,18 +25,18 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         aria-label="Switch language"
         aria-expanded={open}
         className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700 ${
-          compact ? 'px-2.5 py-2 text-xs' : 'px-3 py-2 text-sm'
+          compact ? 'px-2.5 py-2 text-[11px] sm:px-3 sm:py-2 sm:text-sm' : 'px-3 py-2 text-sm'
         }`}
       >
-        <Globe className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
-        <span className="font-medium">{current.native}</span>
+        <Globe className={compact ? 'h-3.5 w-3.5 sm:h-4 sm:w-4' : 'h-4 w-4'} />
+        <span className="max-w-[72px] truncate font-medium sm:max-w-none">{current.native}</span>
         <svg className="h-3 w-3 opacity-60" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
       {open && (
-        <div className="lang-dropdown absolute left-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl shadow-slate-300/50">
+        <div className="lang-dropdown absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl shadow-slate-300/50">
           <div className="max-h-72 overflow-y-auto">
             {languages.map((l) => (
               <button

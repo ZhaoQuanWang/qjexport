@@ -17,7 +17,7 @@ const navKeys: { key: keyof Dict['nav']; href: string }[] = [
 ]
 
 export function Header() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -27,43 +27,42 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // 中文页显示中文公司名，其余 8 种语言一律显示英文公司名
+  const isZh = lang === 'zh'
+  const nameFull = isZh ? brand.nameZh : brand.nameEn
+  const nameShort = isZh ? brand.shortName : brand.nameEnShort
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled ? 'border-b border-blue-500/15 bg-white/95 shadow-sm shadow-slate-200/60 backdrop-blur-md' : 'bg-white/70 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-24">
-        <a href="#home" className="flex shrink-0 items-center gap-3" aria-label="返回首页">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:h-24">
+        <a href="#home" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="返回首页">
           <img
             src={brand.logo}
             alt="公司标识"
-            className="h-12 w-auto max-w-[120px] object-contain sm:h-14 sm:max-w-[150px]"
+            className="h-9 w-auto max-w-[70px] shrink-0 object-contain sm:h-14 sm:max-w-[150px]"
           />
-          <div className="header-brand-divider hidden border-l border-slate-200 pl-3 leading-tight sm:block">
-            <div className="whitespace-nowrap text-[14px] font-bold tracking-wide text-slate-900 lg:text-[15px]">{brand.nameZh}</div>
-            <div className="mt-0.5 whitespace-nowrap text-[9px] tracking-[0.1em] text-blue-600 lg:text-[10px]">{brand.nameEnShort}</div>
+          <div className="min-w-0 leading-tight">
+            {/* 手机：短名，允许折行，保证任何语言都能完整显示 */}
+            <div className="max-w-[124px] break-words text-[10px] font-bold leading-[1.25] tracking-wide text-slate-900 sm:hidden">
+              {nameShort}
+            </div>
+            {/* 平板与桌面：公司全称 */}
+            <div className="hidden whitespace-nowrap text-[12px] font-bold tracking-wide text-slate-900 sm:block lg:text-[15px]">
+              {nameFull}
+            </div>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="主导航">
-          {navKeys.map(({ key, href }) => (
-            <a
-              key={key}
-              href={href}
-              className="group relative whitespace-nowrap py-2 text-[13px] font-medium text-slate-600 transition-colors hover:text-blue-700 xl:text-sm"
-            >
-              {t.nav[key]}
-              <span className="absolute inset-x-0 bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-blue-600 transition-transform duration-300 group-hover:scale-x-100" />
-            </a>
-          ))}
-        </nav>
-
+        {/* 语言切换与导航入口在所有设备上常驻顶栏 */}
         <div className="flex shrink-0 items-center gap-2">
-          <div className="hidden sm:block"><LanguageSwitcher /></div>
+          <LanguageSwitcher compact />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? '关闭菜单' : '打开菜单'}
             aria-expanded={open}
@@ -73,16 +72,19 @@ export function Header() {
         </div>
       </div>
 
+      {/* 二级菜单：所有设备统一从右上角展开 */}
       {open && (
-        <nav className="border-t border-blue-500/15 bg-white px-5 py-4 shadow-lg lg:hidden" aria-label="移动端导航">
-          <div className="mb-3 sm:hidden"><LanguageSwitcher compact /></div>
-          <div className="grid grid-cols-2 gap-2">
+        <nav
+          className="absolute right-4 top-full z-50 mt-2 w-[min(92vw,560px)] rounded-2xl border border-blue-500/15 bg-white p-4 shadow-xl shadow-slate-300/50 lg:right-8"
+          aria-label="网站导航"
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {navKeys.map(({ key, href }) => (
               <a
                 key={key}
                 href={href}
                 onClick={() => setOpen(false)}
-                className="whitespace-nowrap rounded-lg px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                className="whitespace-nowrap rounded-lg px-3 py-2.5 text-center text-sm text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
               >
                 {t.nav[key]}
               </a>
