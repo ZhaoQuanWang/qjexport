@@ -42,7 +42,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <img src={brand.logo} alt="公司标识" className="h-12 w-auto max-w-[130px] object-contain" />
+            <img src={brand.logo} alt="公司标识" className="h-12 w-auto max-w-[130px] object-contain" loading="lazy" decoding="async" />
           </div>
           <p className="mt-5 text-sm leading-7 text-slate-400">{t.brand.description}</p>
         </div>

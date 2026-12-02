@@ -84,7 +84,7 @@ export function Hero() {
         <div className="relative hidden md:block">
           <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-2xl shadow-blue-900/10">
             <div className="overflow-hidden rounded-xl">
-              <img src={hero.images[0]} alt="出口车辆展示" className="aspect-[5/4] w-full object-cover" />
+              <img src={hero.images[0]} alt="出口车辆展示" className="aspect-[5/4] w-full object-cover" fetchPriority="high" decoding="async" />
             </div>
           </div>
           <div className="hero-data-card absolute -bottom-5 -left-3 flex items-center gap-3 rounded-xl border border-blue-100 bg-white/95 px-4 py-3 shadow-xl shadow-blue-900/10 backdrop-blur md:-left-5 md:px-5 md:py-4 lg:-left-8">

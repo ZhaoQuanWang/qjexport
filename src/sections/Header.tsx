@@ -44,6 +44,8 @@ export function Header() {
             src={brand.logo}
             alt="公司标识"
             className="h-9 w-auto max-w-[70px] shrink-0 object-contain sm:h-14 sm:max-w-[150px]"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="min-w-0 leading-tight">
             {/* 手机：短名，允许折行，保证任何语言都能完整显示 */}

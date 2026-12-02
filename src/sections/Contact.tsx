@@ -106,6 +106,8 @@ export function Contact() {
                     src={q.image}
                     alt={q.label}
                     className="aspect-square w-full max-w-[190px] rounded-lg bg-white object-contain p-1 shadow-sm transition-transform duration-200 group-hover:scale-[1.04]"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="mt-3 text-sm font-bold text-slate-900">{q.label}</span>
                 </button>
