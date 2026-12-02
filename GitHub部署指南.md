@@ -50,9 +50,16 @@ git push -u origin main
 
 认证说明：HTTPS push 需要 GitHub 凭据。推荐安装 GitHub 连接插件后在对话里授权，或在本机安装 GitHub Desktop 登录后用图形界面 push。若用命令行，可在 GitHub → Settings → Developer settings → Personal access tokens 生成带 `repo` 权限的 token，在提示输入密码时粘贴 token（不是账号密码）。
 
-push 成功后，进入仓库 → **Settings** → **Pages** → Build and deployment，把 **Source** 选成 **GitHub Actions**（这一步必须做，否则 Pages 站点不会创建，部署任务会失败）。保存后回到 **Actions** 标签，点 **Re-run all jobs** 重跑一次，`.github/workflows/deploy.yml` 会构建部署，约 1–2 分钟。绿色对勾表示成功。此时先用 `https://zhaoquanwang.github.io/qjexport/` 确认页面正常。
+push 成功后，**必须先启用 Pages 站点**：进入仓库 → **Settings** → **Pages** → Build and deployment，把 **Source** 选成 **GitHub Actions**。这一步是所有后续操作的前提——不启用站点，工作流会在 `Setup Pages` 步骤失败（构建本身是成功的）。
 
-> 当前状态：代码已 push，Actions 已自动跑过一次，Site 尚未启用（Pages API 返回 404）。你在 Settings → Pages 选好 Source 后，务必回 Actions 点一次 Re-run，否则第一次运行会因为站点未就绪而卡在部署步骤。
+启用后触发一次新部署，用下面任一方式：
+
+1. **推荐**：进入 **Actions** 标签，左侧列表点 **Deploy to GitHub Pages**，在右侧点 **Run workflow**（中文界面为「运行工作流」）→ 选 `main` → 点绿色按钮。这个按钮在列表页就能看到，比 Re-run 好找。
+2. 进入某一次运行详情页，右上角点 **Re-run jobs**（中文为「重新运行作业」）→ **Re-run all jobs**（中文为「重新运行所有作业」）。注意：这个按钮只在运行结束后才出现，且在运行详情页右上角，不在列表页。
+
+约 1–2 分钟后绿色对勾表示成功，先用 `https://zhaoquanwang.github.io/qjexport/` 确认页面正常。
+
+> 当前状态：两次 push 各触发一次运行，均在 `Setup Pages` 失败（Build 已成功）。原因是 Pages 站点尚未启用（Pages API 返回 404）。按顺序先启用 Pages，再用上面的「运行工作流」按钮触发即可。
 
 ---
 
