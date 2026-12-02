@@ -9,7 +9,9 @@ type LanguageCtx = {
 }
 
 const Ctx = createContext<LanguageCtx | null>(null)
-const STORAGE_KEY = 'qj-site-lang'
+// 换用新键：旧版曾把中文写入 localStorage，导致老访客进来仍是中文界面。
+// 新键让所有人首次访问都拿到默认英文；之后手动切换的选择会正常记住。
+const STORAGE_KEY = 'qj-site-lang-v2'
 
 function detectInitial(): Lang {
   // URL 参数优先，便于分享指定语言的链接
