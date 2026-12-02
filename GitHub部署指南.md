@@ -50,7 +50,9 @@ git push -u origin main
 
 认证说明：HTTPS push 需要 GitHub 凭据。推荐安装 GitHub 连接插件后在对话里授权，或在本机安装 GitHub Desktop 登录后用图形界面 push。若用命令行，可在 GitHub → Settings → Developer settings → Personal access tokens 生成带 `repo` 权限的 token，在提示输入密码时粘贴 token（不是账号密码）。
 
-push 成功后，进入仓库 → **Settings** → **Pages** → Build and deployment，把 **Source** 选成 **GitHub Actions**。`.github/workflows/deploy.yml` 会自动构建部署，约 1–2 分钟。在 **Actions** 标签看进度，绿色对勾表示成功。此时先用 `https://zhaoquanwang.github.io/qjexport/` 确认页面正常。
+push 成功后，进入仓库 → **Settings** → **Pages** → Build and deployment，把 **Source** 选成 **GitHub Actions**（这一步必须做，否则 Pages 站点不会创建，部署任务会失败）。保存后回到 **Actions** 标签，点 **Re-run all jobs** 重跑一次，`.github/workflows/deploy.yml` 会构建部署，约 1–2 分钟。绿色对勾表示成功。此时先用 `https://zhaoquanwang.github.io/qjexport/` 确认页面正常。
+
+> 当前状态：代码已 push，Actions 已自动跑过一次，Site 尚未启用（Pages API 返回 404）。你在 Settings → Pages 选好 Source 后，务必回 Actions 点一次 Re-run，否则第一次运行会因为站点未就绪而卡在部署步骤。
 
 ---
 
