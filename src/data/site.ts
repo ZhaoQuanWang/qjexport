@@ -190,11 +190,11 @@ export const contact = {
  * 「获取报价」弹窗与「联系我们」区块共用同一份数据。
  */
 export const qrCodes = [
-  { id: 'whatsapp', label: 'WhatsApp', image: `${import.meta.env.BASE_URL}images/qr/WhatsApp.jpg` },
-  { id: 'wechat', label: 'WeChat', image: `${import.meta.env.BASE_URL}images/qr/WeChat.jpg` },
-  { id: 'youtube', label: 'YouTube', image: `${import.meta.env.BASE_URL}images/qr/YouTube.jpg` },
-  { id: 'instagram', label: 'Instagram', image: `${import.meta.env.BASE_URL}images/qr/Instagram.jpg` },
-  { id: 'telegram', label: 'Telegram', image: `${import.meta.env.BASE_URL}images/qr/telegram.jpg` },
+  { id: 'whatsapp', label: 'WhatsApp', image: `${import.meta.env.BASE_URL}images/qr/WhatsApp.webp` },
+  { id: 'wechat', label: 'WeChat', image: `${import.meta.env.BASE_URL}images/qr/WeChat.webp` },
+  { id: 'youtube', label: 'YouTube', image: `${import.meta.env.BASE_URL}images/qr/YouTube.webp` },
+  { id: 'instagram', label: 'Instagram', image: `${import.meta.env.BASE_URL}images/qr/Instagram.webp` },
+  { id: 'telegram', label: 'Telegram', image: `${import.meta.env.BASE_URL}images/qr/telegram.webp` },
 ]
 
 export const footer = {
