@@ -15,7 +15,12 @@ const Ctx = createContext<LanguageCtx | null>(null)
 const STORAGE_KEY = 'qj-site-lang-v2'
 
 function detectInitial(): Lang {
-  // URL 参数优先，便于分享指定语言的链接
+  // 1) 独立语言路径优先，例如 /ru/ 、/ar/ （供搜索引擎抓取的静态页）
+  try {
+    const first = window.location.pathname.split('/').filter(Boolean)[0] as Lang | undefined
+    if (first && translations[first]) return first
+  } catch { /* ignore */ }
+  // 2) 兼容旧的 ?lang= 参数链接
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('lang') as Lang | null
     if (fromUrl && translations[fromUrl]) return fromUrl
@@ -29,9 +34,18 @@ function detectInitial(): Lang {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(detectInitial)
+  const [lang] = useState<Lang>(detectInitial)
 
-  const setLang = (l: Lang) => setLangState(l)
+  const setLang = (l: Lang) => {
+    if (l === lang) return
+    // 跳转到该语言的独立静态页。整页导航让搜索引擎能抓到对应语言的页面内容；
+    // 附 ?lang= 兼容开发环境（无子目录静态页）并保留当前区块锚点。
+    try { localStorage.setItem(STORAGE_KEY, l) } catch { /* ignore */ }
+    const base = import.meta.env.BASE_URL || '/'
+    const hash = window.location.hash || ''
+    const dest = l === 'en' ? base : `${base.replace(/\/$/, '')}/${l}/`
+    window.location.assign(`${dest}?lang=${l}${hash}`)
+  }
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, lang) } catch { /* ignore */ }

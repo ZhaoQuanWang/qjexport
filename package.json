@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/gen-locale-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "vite build && vite preview --host 0.0.0.0"
