@@ -15,7 +15,7 @@ export const languages: { code: Lang; label: string; native: string; rtl?: boole
 ]
 
 export type Dict = {
-  nav: { home: string; about: string; process: string; cars: string; parts: string; news: string; contact: string }
+  nav: { home: string; about: string; process: string; cars: string; parts: string; tools: string; news: string; contact: string }
   brand: { slogan: string; description: string }
   hero: { badge: string; title1: string; title2: string; subtitle: string; browse: string; quote: string; f1: string; f2: string; f3: string; stat: string; statLabel: string; cert: string }
   about: { eyebrow: string; title: string; p1: string; p2: string; s1: string; s2: string; s3: string; s4: string; exp: string; expLabel: string }
@@ -29,7 +29,7 @@ export type Dict = {
 }
 
 const zh: Dict = {
-  nav: { home: '首页', about: '公司简介', process: '购车流程', cars: '车辆展示', parts: '汽车配件', news: '行业新闻', contact: '联系我们' },
+  nav: { home: '首页', about: '公司简介', process: '购车流程', cars: '车辆展示', parts: '汽车配件', tools: '实用工具', news: '行业新闻', contact: '联系我们' },
   brand: { slogan: '中国好车，驶向世界', description: '专业汽车出口服务商，为全球客户提供新车、二手车、摩托车、商用车及配件的一站式采购与出口解决方案。' },
   hero: { badge: '中国汽车出口一站式服务', title1: '让每一辆车，', title2: '安全抵达世界任何角落', subtitle: '新车 · 二手车 · 摩托车 · 商用车 —— 一站式采购、检测、报关、物流服务', browse: '浏览车型', quote: '获取报价', f1: '专业车况检测', f2: '全球物流配送', f3: '50+ 出口市场', stat: '50+', statLabel: '覆盖国家与地区', cert: '专业检测 · 合规出口' },
   about: { eyebrow: 'About Us', title: '关于我们', p1: '我们深耕汽车出口领域多年，业务覆盖东南亚、中东、非洲、俄罗斯及中亚、南美等市场，为海外经销商、进口商及个人买家提供可靠的车辆与配件供应。', p2: '从车源筛选、专业检测、发票开具、货款支付，到口岸出境、国际物流与全套文件处理，我们打通每一个环节，让跨境购车简单、透明、可信赖。', s1: '覆盖国家与地区', s2: '累计出口车辆', s3: '行业经验', s4: '快速响应咨询', exp: '10年+', expLabel: '深耕汽车出口领域' },
@@ -54,7 +54,7 @@ const zh: Dict = {
 }
 
 const en: Dict = {
-  nav: { home: 'Home', about: 'About Us', process: 'Process', cars: 'Vehicles', parts: 'Auto Parts', news: 'News', contact: 'Contact' },
+  nav: { home: 'Home', about: 'About Us', process: 'Process', cars: 'Vehicles', parts: 'Auto Parts', tools: 'Tools', news: 'News', contact: 'Contact' },
   brand: { slogan: 'Chinese vehicles, reaching the world', description: 'A professional vehicle export partner providing one-stop sourcing and export solutions for new cars, used cars, motorcycles, commercial vehicles and spare parts worldwide.' },
   hero: { badge: 'One-Stop Vehicle Export Service from China', title1: 'Every vehicle,', title2: 'delivered safely anywhere in the world', subtitle: 'New cars · Used cars · Motorcycles · Commercial vehicles — sourcing, inspection, customs and logistics in one place', browse: 'Explore Vehicles', quote: 'Get a Quote', f1: 'Professional Inspection', f2: 'Global Logistics', f3: '50+ Export Markets', stat: '50+', statLabel: 'Countries & Regions', cert: 'Inspected · Compliant Export' },
   about: { eyebrow: 'About Us', title: 'About Us', p1: 'With years of experience in vehicle export, we serve Southeast Asia, the Middle East, Africa, Russia & Central Asia, South America and beyond, supplying reliable vehicles and parts to overseas dealers, importers and individual buyers.', p2: 'From sourcing and inspection to invoicing, payment, port clearance, international logistics and full documentation, we cover every step to make cross-border vehicle purchase simple, transparent and trustworthy.', s1: 'Countries & Regions', s2: 'Vehicles Exported', s3: 'Years of Experience', s4: 'Quick Response', exp: '10+', expLabel: 'Years in Vehicle Export' },
@@ -79,7 +79,7 @@ const en: Dict = {
 }
 
 const ru: Dict = {
-  nav: { home: 'Главная', about: 'О нас', process: 'Процесс', cars: 'Автомобили', parts: 'Запчасти', news: 'Новости', contact: 'Контакты' },
+  nav: { home: 'Главная', about: 'О нас', process: 'Процесс', cars: 'Автомобили', parts: 'Запчасти', tools: 'Инструменты', news: 'Новости', contact: 'Контакты' },
   brand: { slogan: 'Автомобили из Китая — по всему миру', description: 'Профессиональный партнёр по экспорту автомобилей: комплексные решения по закупке и отправке новых и подержанных авто, мотоциклов, коммерческого транспорта и запчастей.' },
   hero: { badge: 'Комплексный экспорт автомобилей из Китая', title1: 'Каждый автомобиль —', title2: 'безопасно в любой точке мира', subtitle: 'Новые и подержанные авто · Мотоциклы · Коммерческий транспорт — закупка, проверка, таможня и логистика в одном месте', browse: 'Смотреть автомобили', quote: 'Получить расчёт', f1: 'Профессиональная проверка', f2: 'Глобальная логистика', f3: '50+ рынков экспорта', stat: '50+', statLabel: 'Стран и регионов', cert: 'Проверка · Легальный экспорт' },
   about: { eyebrow: 'О нас', title: 'О компании', p1: 'Мы много лет работаем в сфере экспорта автомобилей и поставляем продукцию в Юго-Восточную Азию, на Ближний Восток, в Африку, Россию и Центральную Азию, Южную Америку, обеспечивая надёжные автомобили и запчасти дилерам, импортёрам и частным покупателям.', p2: 'От подбора и проверки автомобиля до выставления счёта, оплаты, прохождения таможни, международной логистики и полного пакета документов — мы ведём каждый этап, делая покупку простой, прозрачной и надёжной.', s1: 'Стран и регионов', s2: 'Экспортировано авто', s3: 'Лет опыта', s4: 'Быстрый ответ', exp: '10+', expLabel: 'Лет в экспорте авто' },
@@ -104,7 +104,7 @@ const ru: Dict = {
 }
 
 const ar: Dict = {
-  nav: { home: 'الرئيسية', about: 'من نحن', process: 'عملية الشراء', cars: 'المركبات', parts: 'قطع الغيار', news: 'الأخبار', contact: 'اتصل بنا' },
+  nav: { home: 'الرئيسية', about: 'من نحن', process: 'عملية الشراء', cars: 'المركبات', parts: 'قطع الغيار', tools: 'الأدوات', news: 'الأخبار', contact: 'اتصل بنا' },
   brand: { slogan: 'سيارات صينية، إلى كل أنحاء العالم', description: 'شركة متخصصة في تصدير السيارات، نقدم حلولاً متكاملة للتوريد والتصدير للسيارات الجديدة والمستعملة والدراجات النارية والمركبات التجارية وقطع الغيار حول العالم.' },
   hero: { badge: 'خدمة تصدير السيارات من الصين — متكاملة', title1: 'كل سيارة،', title2: 'تصل بأمان إلى أي مكان في العالم', subtitle: 'سيارات جديدة · مستعملة · دراجات نارية · مركبات تجارية — توريد وفحص وتخليص ولوجستيات في مكان واحد', browse: 'تصفح المركبات', quote: 'احصل على عرض سعر', f1: 'فحص احترافي', f2: 'شحن عالمي', f3: 'أكثر من 50 سوقاً', stat: '50+', statLabel: 'دولة ومنطقة', cert: 'فحص احترافي · تصدير نظامي' },
   about: { eyebrow: 'من نحن', title: 'عن الشركة', p1: 'نعمل في مجال تصدير السيارات منذ سنوات، ونغطي جنوب شرق آسيا والشرق الأوسط وأفريقيا وروسيا وآسيا الوسطى وأمريكا الجنوبية، ونوفر مركبات وقطع غيار موثوقة للتجار والمستوردين والمشترين الأفراد.', p2: 'من اختيار المركبة وفحصها إلى إصدار الفاتورة والدفع والتخليص والعمليات اللوجستية ومجموعة المستندات الكاملة، نتولى كل خطوة لنجعل الشراء عبر الحدود بسيطاً وشفافاً وموثوقاً.', s1: 'دولة ومنطقة', s2: 'سيارة مُصدَّرة', s3: 'سنة خبرة', s4: 'استجابة سريعة', exp: '10+', expLabel: 'سنة في تصدير السيارات' },
@@ -129,7 +129,7 @@ const ar: Dict = {
 }
 
 const fr: Dict = {
-  nav: { home: 'Accueil', about: 'À propos', process: 'Processus', cars: 'Véhicules', parts: 'Pièces', news: 'Actualités', contact: 'Contact' },
+  nav: { home: 'Accueil', about: 'À propos', process: 'Processus', cars: 'Véhicules', parts: 'Pièces', tools: 'Outils', news: 'Actualités', contact: 'Contact' },
   brand: { slogan: 'Les véhicules chinois, partout dans le monde', description: 'Spécialiste de l’export automobile, nous proposons une solution complète d’approvisionnement et d’export de voitures neuves et d’occasion, motos, véhicules commerciaux et pièces détachées.' },
   hero: { badge: 'Service d’export automobile complet depuis la Chine', title1: 'Chaque véhicule,', title2: 'livré en toute sécurité partout dans le monde', subtitle: 'Voitures neuves · Occasions · Motos · Véhicules commerciaux — achat, contrôle, douane et logistique réunis', browse: 'Voir les véhicules', quote: 'Obtenir un devis', f1: 'Contrôle professionnel', f2: 'Logistique mondiale', f3: '50+ marchés d’export', stat: '50+', statLabel: 'Pays et régions', cert: 'Contrôlé · Export conforme' },
   about: { eyebrow: 'À propos', title: 'À propos de nous', p1: 'Nous opérons depuis de nombreuses années dans l’export automobile et desservons l’Asie du Sud-Est, le Moyen-Orient, l’Afrique, la Russie et l’Asie centrale, l’Amérique du Sud, fournissant véhicules et pièces fiables à distributeurs, importateurs et acheteurs particuliers.', p2: 'De la sélection et du contrôle à la facturation, au paiement, au dédouanement, au transport international et à tous les documents, nous maîtrisons chaque étape pour un achat transfrontalier simple, transparent et fiable.', s1: 'Pays et régions', s2: 'Véhicules exportés', s3: 'Ans d’expérience', s4: 'Réponse rapide', exp: '10+', expLabel: 'Ans dans l’export auto' },
@@ -154,7 +154,7 @@ const fr: Dict = {
 }
 
 const es: Dict = {
-  nav: { home: 'Inicio', about: 'Nosotros', process: 'Proceso', cars: 'Vehículos', parts: 'Repuestos', news: 'Noticias', contact: 'Contacto' },
+  nav: { home: 'Inicio', about: 'Nosotros', process: 'Proceso', cars: 'Vehículos', parts: 'Repuestos', tools: 'Herramientas', news: 'Noticias', contact: 'Contacto' },
   brand: { slogan: 'Vehículos chinos, llegando a todo el mundo', description: 'Socio profesional de exportación de vehículos: soluciones integrales de compra y exportación de coches nuevos y usados, motocicletas, vehículos comerciales y repuestos en todo el mundo.' },
   hero: { badge: 'Servicio integral de exportación desde China', title1: 'Cada vehículo,', title2: 'entregado con seguridad en cualquier rincón del mundo', subtitle: 'Coches nuevos · Usados · Motocicletas · Vehículos comerciales — compra, inspección, aduana y logística en un solo lugar', browse: 'Ver vehículos', quote: 'Obtener presupuesto', f1: 'Inspección profesional', f2: 'Logística global', f3: 'Más de 50 mercados', stat: '50+', statLabel: 'Países y regiones', cert: 'Inspeccionado · Exportación legal' },
   about: { eyebrow: 'Nosotros', title: 'Sobre nosotros', p1: 'Llevamos años en la exportación de vehículos y atendemos el sudeste asiático, Oriente Medio, África, Rusia y Asia Central, América del Sur, suministrando vehículos y repuestos fiables a distribuidores, importadores y compradores particulares.', p2: 'Desde la selección y revisión hasta la factura, el pago, el despacho, la logística internacional y toda la documentación, cubrimos cada paso para que la compra transfronteriza sea sencilla, transparente y fiable.', s1: 'Países y regiones', s2: 'Vehículos exportados', s3: 'Años de experiencia', s4: 'Respuesta rápida', exp: '10+', expLabel: 'Años en exportación' },
@@ -179,7 +179,7 @@ const es: Dict = {
 }
 
 const pt: Dict = {
-  nav: { home: 'Início', about: 'Sobre', process: 'Processo', cars: 'Veículos', parts: 'Peças', news: 'Notícias', contact: 'Contato' },
+  nav: { home: 'Início', about: 'Sobre', process: 'Processo', cars: 'Veículos', parts: 'Peças', tools: 'Ferramentas', news: 'Notícias', contact: 'Contato' },
   brand: { slogan: 'Veículos chineses, chegando ao mundo todo', description: 'Parceiro profissional de exportação de veículos: soluções completas de compra e exportação de carros novos e usados, motocicletas, veículos comerciais e peças em todo o mundo.' },
   hero: { badge: 'Serviço completo de exportação de veículos da China', title1: 'Cada veículo,', title2: 'entregue com segurança em qualquer lugar do mundo', subtitle: 'Carros novos · Usados · Motocicletas · Veículos comerciais — compra, inspeção, alfândega e logística em um só lugar', browse: 'Ver veículos', quote: 'Obter orçamento', f1: 'Inspeção profissional', f2: 'Logística global', f3: '50+ mercados de exportação', stat: '50+', statLabel: 'Países e regiões', cert: 'Inspecionado · Exportação legal' },
   about: { eyebrow: 'Sobre nós', title: 'Sobre a empresa', p1: 'Atuamos há anos na exportação de veículos e atendemos o sudeste da Ásia, Oriente Médio, África, Rússia e Ásia Central, América do Sul, fornecendo veículos e peças confiáveis a distribuidores, importadores e compradores individuais.', p2: 'Da seleção e inspeção à fatura, pagamento, desembaraço, logística internacional e documentação completa, cobrimos cada etapa para tornar a compra transfronteiriça simples, transparente e confiável.', s1: 'Países e regiões', s2: 'Veículos exportados', s3: 'Anos de experiência', s4: 'Resposta rápida', exp: '10+', expLabel: 'Anos em exportação' },
@@ -204,7 +204,7 @@ const pt: Dict = {
 }
 
 const it: Dict = {
-  nav: { home: 'Home', about: 'Chi siamo', process: 'Processo', cars: 'Veicoli', parts: 'Ricambi', news: 'Notizie', contact: 'Contatti' },
+  nav: { home: 'Home', about: 'Chi siamo', process: 'Processo', cars: 'Veicoli', parts: 'Ricambi', tools: 'Strumenti', news: 'Notizie', contact: 'Contatti' },
   brand: { slogan: 'Veicoli cinesi, in tutto il mondo', description: 'Partner professionale per l’export di veicoli: soluzioni complete di approvvigionamento ed esportazione di auto nuove e usate, motociclette, veicoli commerciali e ricambi in tutto il mondo.' },
   hero: { badge: 'Servizio completo di export veicoli dalla Cina', title1: 'Ogni veicolo,', title2: 'consegnato in sicurezza in qualsiasi angolo del mondo', subtitle: 'Auto nuove · Usate · Motociclette · Veicoli commerciali — acquisto, controllo, dogana e logistica in un unico luogo', browse: 'Esplora i veicoli', quote: 'Richiedi un preventivo', f1: 'Controllo professionale', f2: 'Logistica globale', f3: 'Oltre 50 mercati', stat: '50+', statLabel: 'Paesi e regioni', cert: 'Controllato · Export conforme' },
   about: { eyebrow: 'Chi siamo', title: 'La nostra azienda', p1: 'Operiamo da anni nell’export di veicoli e serviamo il sud-est asiatico, il Medio Oriente, l’Africa, la Russia e l’Asia centrale, il Sud America, fornendo veicoli e ricambi affidabili a rivenditori, importatori e acquirenti privati.', p2: 'Dalla selezione e dal controllo alla fattura, al pagamento, allo sdoganamento, alla logistica internazionale e a tutta la documentazione, gestiamo ogni fase per rendere l’acquisto transfrontaliero semplice, trasparente e affidabile.', s1: 'Paesi e regioni', s2: 'Veicoli esportati', s3: 'Anni di esperienza', s4: 'Risposta rapida', exp: '10+', expLabel: 'Anni nell’export auto' },
@@ -229,7 +229,7 @@ const it: Dict = {
 }
 
 const de: Dict = {
-  nav: { home: 'Startseite', about: 'Über uns', process: 'Ablauf', cars: 'Fahrzeuge', parts: 'Ersatzteile', news: 'News', contact: 'Kontakt' },
+  nav: { home: 'Startseite', about: 'Über uns', process: 'Ablauf', cars: 'Fahrzeuge', parts: 'Ersatzteile', tools: 'Tools', news: 'News', contact: 'Kontakt' },
   brand: { slogan: 'Fahrzeuge aus China — weltweit unterwegs', description: 'Professioneller Partner für Fahrzeugexport: Komplettlösungen für Beschaffung und Export von Neu- und Gebrauchtwagen, Motorrädern, Nutzfahrzeugen und Ersatzteilen weltweit.' },
   hero: { badge: 'Kompletter Fahrzeugexport aus China', title1: 'Jedes Fahrzeug,', title2: 'sicher überall auf der Welt angeliefert', subtitle: 'Neuwagen · Gebrauchtwagen · Motorräder · Nutzfahrzeuge — Beschaffung, Prüfung, Zoll und Logistik an einem Ort', browse: 'Fahrzeuge ansehen', quote: 'Angebot erhalten', f1: 'Professionelle Prüfung', f2: 'Globale Logistik', f3: '50+ Exportmärkte', stat: '50+', statLabel: 'Länder & Regionen', cert: 'Geprüft · Legal exportiert' },
   about: { eyebrow: 'Über uns', title: 'Über unsere Firma', p1: 'Wir sind seit Jahren im Fahrzeugexport tätig und beliefern Südostasien, den Nahen Osten, Afrika, Russland und Zentralasien sowie Südamerika mit zuverlässigen Fahrzeugen und Teilen für Händler, Importeure und Privatkäufer.', p2: 'Von Auswahl und Prüfung über Rechnung, Zahlung, Zollabwicklung, internationale Logistik und vollständige Dokumente — wir begleiten jeden Schritt für einen einfachen, transparenten und vertrauenswürdigen Grenzhandel.', s1: 'Länder & Regionen', s2: 'Exportierte Fahrzeuge', s3: 'Jahre Erfahrung', s4: 'Schnelle Antwort', exp: '10+', expLabel: 'Jahre im Fahrzeugexport' },

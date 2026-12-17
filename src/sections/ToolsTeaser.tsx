@@ -1,4 +1,4 @@
-import { Calculator, Ship, BookOpen, ArrowUpRight } from 'lucide-react'
+import { Calculator, Ship, ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { useLanguage } from '@/i18n/LanguageContext'
 import type { Lang } from '@/i18n/translations'
@@ -95,14 +95,13 @@ export function ToolsTeaser() {
   const cards = [
     { icon: Calculator, title: t.calcTitle, desc: t.calcDesc, to: href('tools/duty-calculator/') },
     { icon: Ship, title: t.shipTitle, desc: t.shipDesc, to: href('tools/shipping/') },
-    { icon: BookOpen, title: t.blogTitle, desc: t.blogDesc, to: href('blog/') },
   ]
 
   return (
     <section id="tools" className="border-t border-slate-200 bg-white py-28 sm:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.eyebrow} title={t.title} desc={t.desc} />
-        <div className="mt-14 grid gap-7 md:grid-cols-3">
+        <div className="mt-14 grid gap-7 md:grid-cols-2">
           {cards.map(({ icon: Icon, title, desc, to }) => (
             <a key={to} href={to} className="group flex flex-col rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 transition-all hover:-translate-y-1 hover:border-brand-500/60 hover:shadow-lg">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-500/10 text-brand-600">

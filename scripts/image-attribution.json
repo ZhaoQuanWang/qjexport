@@ -75,5 +75,215 @@
     "artist": "Sulthan Naufal",
     "license": "CC BY-SA 4.0",
     "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-h6": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AHaval_H6_III_007.jpg",
+    "title": "Haval H6 III 007.jpg",
+    "artist": "Jengtingchen",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-emgrand": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AGeely_Emgrand_IV_010.jpg",
+    "title": "Geely Emgrand IV 010.jpg",
+    "artist": "JustAnotherCarDesigner",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-arrizo": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AChery_Arrizo_8_004.jpg",
+    "title": "Chery Arrizo 8 004.jpg",
+    "artist": "JustAnotherCarDesigner",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-qin": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABYD_Qin_L_001.jpg",
+    "title": "BYD Qin L 001.jpg",
+    "artist": "JustAnotherCarDesigner",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/used/used-mgzs": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2024_MG_ZS_1.5_COM_in_Moon_White%2C_06-22-2024.jpg",
+    "title": "2024 MG ZS 1.5 COM in Moon White, 06-22-2024.jpg",
+    "artist": "Ethan Llamas",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-boyue": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_Geely_Atlas_Pro%2C_June_2025_01.jpg",
+    "title": "Moscow, Geely Atlas Pro, June 2025 01.jpg",
+    "artist": "Retired electrician",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/used/used-tiggo8": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AChery_Tiggo_8_Pro_001.jpg",
+    "title": "Chery Tiggo 8 Pro 001.jpg",
+    "artist": "Zoerides",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-unis": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2024_Changan_UNI-S_grey.jpg",
+    "title": "2024 Changan UNI-S grey.jpg",
+    "artist": "Throwawayacc222",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/new/new-jolion": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2023_Haval_Jolion_HEV_Sport.jpg",
+    "title": "2023 Haval Jolion HEV Sport.jpg",
+    "artist": "Chanokchon",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-tiggo7": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AChery_Tiggo_7_Plus_001.jpg",
+    "title": "Chery Tiggo 7 Plus 001.jpg",
+    "artist": "JustAnotherCarDesigner",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-monjaro": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AGeely_Xingyue_L_001.jpg",
+    "title": "Geely Xingyue L 001.jpg",
+    "artist": "JustAnotherCarDesigner",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-h6": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2022_Great_Wall_Haval_H6_PHEV_%28front%29.jpg",
+    "title": "2022 Great Wall Haval H6 PHEV (front).jpg",
+    "artist": "User3204",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-cs75": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2019_Chang%27an_CS75_Plus_%28front%29.jpg",
+    "title": "2019 Chang'an CS75 Plus (front).jpg",
+    "artist": "User3204",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-atto3": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABYD_Atto_3_1X7A6454.jpg",
+    "title": "BYD Atto 3 1X7A6454.jpg",
+    "artist": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-dolphin": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABYD_Dolphin_%28Global_version%29_IMG_9507.jpg",
+    "title": "BYD Dolphin (Global version) IMG 9507.jpg",
+    "artist": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-han": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABYD_Han_EV_007.jpg",
+    "title": "BYD Han EV 007.jpg",
+    "artist": "Jengtingchen",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-l6": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ALi_L6%2C_Astana_%28P1190742%29.jpg",
+    "title": "Li L6, Astana (P1190742).jpg",
+    "artist": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "cars/new/new-zeekr": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMoscow_-_Zeekr_001_-_2025-9.jpg",
+    "title": "Moscow - Zeekr 001 - 2025-9.jpg",
+    "artist": "Юрий Д.К.",
+    "license": "CC BY 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "cars/commercial/com-sitrak": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ASinotruk_Sitrak_C9H_HD_EV_IAA_Transportation_2024_%28DSC03602%29.jpg",
+    "title": "Sinotruk Sitrak C9H HD EV IAA Transportation 2024 (DSC03602).jpg",
+    "artist": "MarcelX42",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/commercial/com-shacman": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_Shacman_F3000%2C_Aug_2025_02.jpg",
+    "title": "Moscow, Shacman F3000, Aug 2025 02.jpg",
+    "artist": "Retired electrician",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/commercial/com-foton": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2014_Foton_Auman_3339_GTL.jpg",
+    "title": "2014 Foton Auman 3339 GTL.jpg",
+    "artist": "RL GNZLZ",
+    "license": "CC BY-SA 2.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "cars/motorcycle/moto-qj": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AQJMotor_SRK_600.jpg",
+    "title": "QJMotor SRK 600.jpg",
+    "artist": "Cfstar1991",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/motorcycle/moto-voge": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AVoge_DS900X.jpg",
+    "title": "Voge DS900X.jpg",
+    "artist": "MotorideSA",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/motorcycle/moto-loncin": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ALoncin_Voge_Brivido_300R.jpg",
+    "title": "Loncin Voge Brivido 300R.jpg",
+    "artist": "Corvettec6r",
+    "license": "CC BY 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "parts/parts-brake": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABrake_pad.jpg",
+    "title": "Brake pad.jpg",
+    "artist": "A7N8X",
+    "license": "CC BY-SA 3.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "parts/parts-oil": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AEngine_oil_filter.JPG",
+    "title": "Engine oil filter.JPG",
+    "artist": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "parts/parts-battery": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ALead-acid_automotive_battery%2C_55_Ah.jpg",
+    "title": "Lead-acid automotive battery, 55 Ah.jpg",
+    "artist": "Cjp24",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "parts/parts-wheel": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMacro_of_the_Aluminum_rim_wheel_%28Unsplash%29.jpg",
+    "title": "Macro of the Aluminum rim wheel (Unsplash).jpg",
+    "artist": "Mason Jones masonjonesphoto",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/new/new-l9": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ALi_L9%2C_Almaty_%28P1180247%29.jpg",
+    "title": "Li L9, Almaty (P1180247).jpg",
+    "artist": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "cars/commercial/com-howo": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABIWTC_Sinotruck_Howo_371_wrecker_%2823909401603%29.jpg",
+    "title": "BIWTC Sinotruck Howo 371 wrecker (23909401603).jpg",
+    "artist": "Shadman Samee from Dhaka, Bangladesh",
+    "license": "CC BY-SA 2.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/2.0"
   }
 }
