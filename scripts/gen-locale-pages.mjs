@@ -119,6 +119,15 @@ function snapshotHtml(d, code) {
     `          <a href="${prefix}/tools/shipping/">${esc(d.shipLink || (code === 'zh' ? '海运费查询' : 'Sea Freight Estimator'))}</a>`,
     `          <a href="${prefix}/blog/">${esc(d.blogLink || (code === 'zh' ? '行业政策文章' : 'Industry Articles'))}</a>`,
   ].join(' |\n')
+  // 商品目录内链（真实车型与报价页）
+  const catalogLinks = [
+    `          <a href="${prefix}/catalog/">${esc(code === 'zh' ? '车辆与配件目录' : 'Vehicle Catalog')}</a>`,
+    `          <a href="${prefix}/catalog/used/">${esc(code === 'zh' ? '二手车' : 'Used Cars')}</a>`,
+    `          <a href="${prefix}/catalog/new/">${esc(code === 'zh' ? '新车' : 'New Cars')}</a>`,
+    `          <a href="${prefix}/catalog/commercial/">${esc(code === 'zh' ? '商用车' : 'Commercial Vehicles')}</a>`,
+    `          <a href="${prefix}/catalog/motorcycle/">${esc(code === 'zh' ? '摩托车' : 'Motorcycles')}</a>`,
+    `          <a href="${prefix}/catalog/parts/">${esc(code === 'zh' ? '汽车配件' : 'Auto Parts')}</a>`,
+  ].join(' |\n')
   return `      <div class="seo-snapshot">
         <h1>${esc(d.h1)}</h1>
         <p>${esc(d.lead)}</p>
@@ -140,6 +149,10 @@ ${nav}
         <h2>${esc(d.toolsTitle || (code === 'zh' ? '免费工具与指南' : 'Free Tools & Guides'))}</h2>
         <nav>
 ${toolLinks}
+        </nav>
+        <h2>${esc(code === 'zh' ? '车辆与配件' : 'Vehicles & Parts')}</h2>
+        <nav>
+${catalogLinks}
         </nav>
       </div>`
 }

@@ -1,0 +1,79 @@
+{
+  "cars/used/used-05": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2018_Lada_Vesta_GFL130_brown_front.jpg",
+    "title": "File:2018 Lada Vesta GFL130 brown front.jpg",
+    "artist": "Throwawayacc222",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/used/used-06": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AToyota_RAV4_Hybrid%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0518%29.jpg",
+    "title": "File:Toyota RAV4 Hybrid, GIMS 2019, Le Grand-Saconnex (GIMS0518).jpg",
+    "artist": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-07": {
+    "source": "https://commons.wikimedia.org/wiki/File%3A2017_Kia_Sportage_%28QL_MY17%29.jpg",
+    "title": "File:2017 Kia Sportage (QL MY17).jpg",
+    "artist": "Peterolthof",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-09": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMazda_CX-5_Newground_1X7A6786.jpg",
+    "title": "File:Mazda CX-5 Newground 1X7A6786.jpg",
+    "artist": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-10": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ABMW_5_SERIES_LWB_SEDAN_%28BMW_G38%29_China_%2886%29.jpg",
+    "title": "File:BMW 5 SERIES LWB SEDAN (BMW G38) China (86).jpg",
+    "artist": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/new/new-05": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_Changan_Uni-S_white%2C_Sept_2026_01.jpg",
+    "title": "File:Moscow, Changan Uni-S white, Sept 2026 01.jpg",
+    "artist": "Retired electrician",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/new/new-06": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_Geely_Atlas_Pro%2C_June_2025_01.jpg",
+    "title": "File:Moscow, Geely Atlas Pro, June 2025 01.jpg",
+    "artist": "Retired electrician",
+    "license": "CC0",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cars/commercial/com-05": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AVolvo_FH_FCEV%2C_IAA_2024%2C_Hanover_%28IMG_1914%29.jpg",
+    "title": "File:Volvo FH FCEV, IAA 2024, Hanover (IMG 1914).jpg",
+    "artist": "User:Celestinesucess",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "cars/motorcycle/moto-04": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ADrag_Bike_SSB_FIM_Kawasaki_ZX-12_R_SeeThru.jpg",
+    "title": "File:Drag Bike SSB FIM Kawasaki ZX-12 R SeeThru.jpg",
+    "artist": "Auge=mit",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cars/used/used-08": {
+    "source": "https://commons.wikimedia.org/wiki/File%3ANissan_Qashqai_%27Matte_Grey%27_%2817239667202%29.jpg",
+    "title": "File:Nissan Qashqai 'Matte Grey' (17239667202).jpg",
+    "artist": "Riley from Christchurch, New Zealand",
+    "license": "CC BY 2.0",
+    "licenseurl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "cars/commercial/com-04": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AShacman_H3000S_EV_Tractor_Truck_%28Mining_Indonesia_2026%29.jpg",
+    "title": "File:Shacman H3000S EV Tractor Truck (Mining Indonesia 2026).jpg",
+    "artist": "Sulthan Naufal",
+    "license": "CC BY-SA 4.0",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}
