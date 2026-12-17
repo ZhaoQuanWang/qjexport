@@ -1,0 +1,223 @@
+/**
+ * 工具页数据：进口税费计算器 + 海运费估算 + 多语言 UI 文案。
+ * 所有税率/运费为公开资料整理的参考估算值（核对日期 2026-12），
+ * 页面显著位置声明"仅供参考，以目的国海关/船公司当期报价为准"，不构成报价依据。
+ */
+
+// 目标国家/地区进口乘用车税费参考参数。
+// duty: 基础进口关税；vat: 增值税；exciseRate: 大排量消费税(按排量>3.0L 粗略计)；
+// recycling: 报废税/回收费说明(主要针对 EAEU)；cur: 本地货币；
+// ports: 该国主要清关口岸/港口(运费页联动)。
+export const countries = [
+  {
+    code: 'ru', duty: 0.15, vat: 0.20, exciseRate: 0.0,
+    recycling: { personal160: '3,400 ₽ (新车) / 5,200 ₽ (车龄>3年)', commercial: '按排量+功率商业系数，约 20万–340万 ₽', note: '2025-12-01 起计入功率；>160 马力按商业口径' },
+    cur: 'RUB', usd: 92,
+    ports: ['Vladivostok 符拉迪沃斯托克', 'St. Petersburg 圣彼得堡', 'Novorossiysk 新罗西斯克'],
+    note: '个人自用且≤160马力享优惠：统一关税(ЕТС)按排量/车龄，增值税并入；商业进口另计关税+消费税+增值税+报废税。2026年报废税约上调10%，增值税拟由20%升至22%。',
+  },
+  {
+    code: 'kz', duty: 0.15, vat: 0.12, exciseRate: 0.0,
+    recycling: { personal160: 'EAEU 统一回收费', commercial: '按 EAEU 回收费系数', note: '哈萨克斯坦属欧亚经济联盟' },
+    cur: 'KZT', usd: 480,
+    ports: ['Almaty 阿拉木图(陆运)', 'Astana 阿斯塔纳(陆运)'],
+    note: '作为 EAEU 成员国适用统一关税与回收费；中国车辆多经霍尔果斯/阿拉山口陆路入境。',
+  },
+  {
+    code: 'ae', duty: 0.05, vat: 0.05, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '无选择性消费税' },
+    cur: 'AED', usd: 3.67,
+    ports: ['Jebel Ali 杰贝阿里', 'Abu Dhabi 阿布扎比', 'Sharjah 沙迦'],
+    note: '关税5%(CIF)、增值税5%(按CIF+关税计)。转口/自由区可递延关税与增值税；需海湾标准符合性证书。',
+  },
+  {
+    code: 'sa', duty: 0.05, vat: 0.15, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '需 SABER PCoC + SCoC' },
+    cur: 'SAR', usd: 3.75,
+    ports: ['Jeddah 吉达', 'Dammam 达曼', 'Riyadh 利雅得(陆运)'],
+    note: '关税5%(CIF)、增值税15%(按CIF+关税+杂费计)。2025-01起 SABER PCoC/SCoC 须装船前取得；乘用车车龄上限约5年；纯电/插滚需能效标识与 CCS2。',
+  },
+  {
+    code: 'de', duty: 0.10, vat: 0.19, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '欧盟 WLTP/COC 认证' },
+    cur: 'EUR', usd: 0.92,
+    ports: ['Hamburg 汉堡', 'Bremerhaven 不来梅港', 'Rotterdam 鹿特丹(中转)'],
+    note: '欧盟统一关税约10%，德国增值税19%。需欧盟整车型式认证(WLTP/COC)；进口车另有关税+增值税，排放成本纳入 EU ETS。',
+  },
+  {
+    code: 'us', duty: 0.025, vat: 0.0, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '皮卡关税25%；各州销售税另计' },
+    cur: 'USD', usd: 1,
+    ports: ['Los Angeles 洛杉矶', 'New York 纽约', 'Houston 休斯顿'],
+    note: '乘用车关税2.5%，皮卡25%，无联邦增值税(各州销售税另计)。25年以上车辆可享历史车关税优惠；需满足 DOT/EPA 标准。',
+  },
+  {
+    code: 'th', duty: 0.08, vat: 0.07, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '按排量/车龄累进' },
+    cur: 'THB', usd: 35,
+    ports: ['Bangkok 曼谷', 'Laem Chabang 林查班'],
+    note: '关税按排量与车龄累进(大致 8%+)，增值税7%；新能源汽车有阶段性优惠，以当期税则为准。',
+  },
+  {
+    code: 'ng', duty: 0.20, vat: 0.075, exciseRate: 0.0,
+    recycling: { personal160: '无', commercial: '无', note: '部分州另有附加费' },
+    cur: 'NGN', usd: 1500,
+    ports: ['Lagos / Apapa 拉各斯', 'Port Harcourt 哈科特港'],
+    note: '西非关税较高，乘用车约20%，增值税7.5%；二手车进口活跃，需 SONCAP 符合性认证；附加费与旺季附加费波动大。',
+  },
+]
+
+// 海运费参考区间(美元/整柜，2026年Q4 公开指数整理)。vehicleSlots = 单柜可装整车数(估算)。
+export const lanes = [
+  { region: 'europe', ports: ['Rotterdam 鹿特丹', 'Hamburg 汉堡', 'Antwerp 安特卫普'], r20: [2400, 3200], r40: [3900, 4800], days: [28, 38] },
+  { region: 'med', ports: ['Valencia 瓦伦西亚', 'Genoa 热那亚', 'Piraeus 比雷埃夫斯'], r20: [3200, 4000], r40: [4100, 5000], days: [25, 35] },
+  { region: 'middleeast', ports: ['Jebel Ali 杰贝阿里', 'Dammam 达曼', 'Jeddah 吉达'], r20: [2800, 3800], r40: [6000, 6800], days: [18, 28] },
+  { region: 'westusa', ports: ['Los Angeles 洛杉矶', 'Long Beach 长滩'], r20: [3700, 5200], r40: [6100, 7500], days: [22, 32] },
+  { region: 'eastusa', ports: ['New York 纽约', 'Savannah 萨凡纳'], r20: [4400, 6900], r40: [7400, 9800], days: [30, 42] },
+  { region: 'africa_east', ports: ['Mombasa 蒙巴萨', 'Dar es Salaam 达累斯萨拉姆'], r20: [3300, 4200], r40: [4700, 6400], days: [22, 32] },
+  { region: 'africa_south', ports: ['Durban 德班', 'Cape Town 开普敦'], r20: [1650, 2400], r40: [3200, 4300], days: [25, 35] },
+  { region: 'africa_west', ports: ['Lagos / Apapa 拉各斯', 'Tema 特马'], r20: [4200, 5200], r40: [5200, 6400], days: [30, 42] },
+  { region: 'sea', ports: ['Singapore 新加坡', 'Port Klang 巴生港', 'Ho Chi Minh 胡志明'], r20: [800, 1800], r40: [1400, 2800], days: [7, 18] },
+  { region: 'southamerica', ports: ['Santos 桑托斯', 'Buenos Aires 布宜诺斯艾利斯', 'Callao 卡亚俄'], r20: [3800, 4600], r40: [4000, 5200], days: [28, 40] },
+  { region: 'russia', ports: ['Vladivostok 符拉迪沃斯托克', 'Novorossiysk 新罗西斯克'], r20: [2000, 3200], r40: [3500, 5000], days: [12, 25] },
+]
+
+// 实时运价外链（用户可查当期价格）。
+export const rateLinks = [
+  { name: 'Freightos', url: 'https://www.freightos.com/freight-resources/freight-rates/' },
+  { name: 'SeaRates', url: 'https://www.searates.com/' },
+  { name: 'Drewry World Container Index', url: 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry' },
+  { name: 'SCFI (Shanghai Shipping Exchange)', url: 'https://www.sse.net.cn/index/singleIndex?indexType=scfi' },
+]
+
+// 工具页 UI 文案（9 语言）。comp = 计算器，ship = 运费页，common = 通用。
+const U = {
+  en: {
+    back: 'Back to home', tools: 'Tools & Guides', disclaimer: 'Figures are indicative estimates compiled from public sources (checked 2026-12), for budget planning only — not a quotation. Actual duties, fees and freight are subject to the destination customs authority and carrier at the time of shipment.',
+    cTitle: 'Car Import Duty & Tax Calculator', cDesc: 'Estimate the total landed cost of importing a car into your country — customs duty, VAT, excise and recycling fee.',
+    cH1: 'Estimate your car import taxes in minutes', cIntro: 'Select the destination country and enter the vehicle details. The calculator gives a rough breakdown of the main import taxes. Final amounts are assessed by local customs.',
+    country: 'Destination country', carValue: 'Vehicle value (USD)', age: 'Vehicle age', newCar: 'New (≤3 yrs)', oldCar: 'Used (>3 yrs)', engine: 'Engine displacement (cc)', power: 'Engine power (hp)', purpose: 'Import type', personal: 'Personal use (≤160 hp)', commercial: 'Commercial / >160 hp', calc: 'Calculate estimate',
+    duty: 'Import duty', vat: 'VAT / Sales tax', excise: 'Excise tax', recycling: 'Recycling / disposal fee', subtotal: 'Estimated taxes & fees', total: 'Estimated total landed cost', totalNote: 'Vehicle value + taxes (freight & insurance excluded)',
+    recycNote: 'Recycling fee depends on engine, power, age and use; it is charged separately and cannot be offset. Local customs confirms the exact amount.',
+    sTitle: 'Sea Freight Cost Estimator', sDesc: 'Estimate ocean freight from China to major ports worldwide — with links to live rate platforms for up-to-date prices.',
+    sH1: 'Check approximate sea freight from China', sIntro: 'Choose a destination region and port to see a typical container rate range and transit time. Click a live-rate link below for the current market price.',
+    region: 'Destination region', port: 'Destination port', container: 'Container size', c20: '20ft container', c40: '40ft container', getFreight: 'Show estimate',
+    low: 'Low', high: 'High', transit: 'Transit time', perCar: 'Approx. cost per car', perCarNote: 'Based on ~2 cars per 20ft / ~3 cars per 40ft container (Ro-Ro or shared container may differ)',
+    liveTitle: 'Check live freight rates', liveDesc: 'Container rates change weekly. Use these platforms to get the current price for your exact route:',
+    shipNote: 'Rates are sea freight only and exclude surcharges, terminal handling, customs and insurance. Confirm with your forwarder before booking.',
+  },
+  zh: {
+    back: '返回首页', tools: '工具与指南', disclaimer: '以下数字为依据公开资料整理的参考估算值（核对日期 2026-12），仅供预算参考，不构成报价。实际税费与运费以目的国海关及承运人当期规定为准。',
+    cTitle: '汽车进口关税与税费计算器', cDesc: '估算将汽车进口到您的国家所需的总落地成本——关税、增值税、消费税与报废税。',
+    cH1: '几分钟估算您的汽车进口税费', cIntro: '选择目的国并填写车辆信息，计算器给出主要进口税费的粗略分解。最终金额以当地海关核定为准。',
+    country: '目的国家/地区', carValue: '车辆价值（美元）', age: '车辆车龄', newCar: '新车（≤3年）', oldCar: '二手车（>3年）', engine: '发动机排量（cc）', power: '发动机功率（马力）', purpose: '进口类型', personal: '个人自用（≤160马力）', commercial: '商业进口 / >160马力', calc: '计算估算',
+    duty: '进口关税', vat: '增值税/销售税', excise: '消费税', recycling: '报废税/回收费', subtotal: '税费合计（估算）', total: '落地总成本（估算）', totalNote: '车辆价值 + 税费（不含运费与保险）',
+    recycNote: '报废税按发动机、功率、车龄和用途计征，单独缴纳且不可抵扣，准确金额以当地海关为准。',
+    sTitle: '国际海运费估算', sDesc: '估算从中国到全球主要港口的海运费用——并附实时运价平台链接以查询当期价格。',
+    sH1: '查询从中国出发的大致海运费', sIntro: '选择目的区域与港口，查看典型集装箱运价区间与运输时长。点击下方实时运价链接可查询当前市场价格。',
+    region: '目的区域', port: '目的港口', container: '集装箱规格', c20: '20尺柜', c40: '40尺柜', getFreight: '查看估算',
+    low: '低价', high: '高价', transit: '运输时长', perCar: '每车大致成本', perCarNote: '按 20尺柜约装2台 / 40尺柜约装3台估算（滚装或拼箱可能不同）',
+    liveTitle: '查询实时海运费', liveDesc: '集装箱运价每周波动。请用以下平台查询您具体航线的当期价格：',
+    shipNote: '运价仅为海运费，不含附加费、码头操作费、关税与保险。订舱前请与货代确认。',
+  },
+  ru: {
+    back: 'На главную', tools: 'Инструменты и статьи', disclaimer: 'Цифры — ориентировочные расчёты по открытым источникам (проверено 12.2026), только для планирования бюджета, не являются коммерческим предложением. Фактические пошлины, сборы и фрахт определяются таможней назначения и перевозчиком на дату отгрузки.',
+    cTitle: 'Калькулятор пошлин и налогов на авто', cDesc: 'Оцените полную стоимость ввоза автомобиля в вашу страну — таможенная пошлина, НДС, акциз и утильсбор.',
+    cH1: 'Рассчитайте налоги на ввоз авто за минуты', cIntro: 'Выберите страну назначения и укажите параметры автомобиля. Калькулятор покажет примерный разбор основных налогов. Итоговую сумму определяет местная таможня.',
+    country: 'Страна назначения', carValue: 'Стоимость авто (USD)', age: 'Возраст авто', newCar: 'Новый (до 3 лет)', oldCar: 'С пробегом (более 3 лет)', engine: 'Объём двигателя (куб. см)', power: 'Мощность (л. с.)', purpose: 'Тип ввоза', personal: 'Личное пользование (до 160 л. с.)', commercial: 'Коммерческий / более 160 л. с.', calc: 'Рассчитать',
+    duty: 'Таможенная пошлина', vat: 'НДС / налог с продаж', excise: 'Акциз', recycling: 'Утилизационный сбор', subtotal: 'Налоги и сборы (оценка)', total: 'Итоговая стоимость (оценка)', totalNote: 'Стоимость авто + налоги (без фрахта и страховки)',
+    recycNote: 'Утильсбор зависит от двигателя, мощности, возраста и назначения, уплачивается отдельно и не зачитывается. Точную сумму подтверждает таможня.',
+    sTitle: 'Калькулятор морской доставки', sDesc: 'Оцените стоимость морской перевозки из Китая в основные порты мира — со ссылками на онлайн-сервисы актуальных тарифов.',
+    sH1: 'Узнайте примерную стоимость доставки из Китая', sIntro: 'Выберите регион и порт назначения, чтобы увидеть типичный диапазон тарифа на контейнер и срок доставки. Для актуальной цены используйте ссылки ниже.',
+    region: 'Регион назначения', port: 'Порт назначения', container: 'Тип контейнера', c20: '20-футовый', c40: '40-футовый', getFreight: 'Показать расчёт',
+    low: 'От', high: 'До', transit: 'Срок доставки', perCar: 'Примерно на 1 авто', perCarNote: 'Из расчёта ~2 авто в 20 фт / ~3 авто в 40 фт контейнере (ролкер или сборная отправка могут отличаться)',
+    liveTitle: 'Актуальные тарифы на доставку', liveDesc: 'Тарифы на контейнеры меняются каждую неделю. Уточните цену на свой маршрут на этих платформах:',
+    shipNote: 'Тариф включает только морской фрахт, без сборов, терминальных расходов, таможни и страховки. Подтвердите у экспедитора перед бронированием.',
+  },
+  ar: {
+    back: 'العودة للرئيسية', tools: 'أدلة وأدوات', disclaimer: 'الأرقام تقديرات تقريبية مستندة إلى مصادر عامة (تم التحقق 12-2026) لأغراض التخطيط فقط، وليست عرض سعر. الرسوم الفعلية تحددها جمارك بلد الوصول والناقل وقت الشحن.',
+    cTitle: 'حاسبة رسوم وضرائب استيراد السيارات', cDesc: 'قدّر التكلفة الإجمالية لاستيراد سيارة إلى بلدك — رسوم جمركية، ضريبة قيمة مضافة، ضريبة استهلاك ورسوم إعادة التدوير.',
+    cH1: 'احسب ضرائب استيراد سيارتك في دقائق', cIntro: 'اختر بلد الوصول وأدخل بيانات السيارة. تعرض الحاسبة تقريبا لأهم الضرائب. المبالغ النهائية تحددها الجمارك المحلية.',
+    country: 'بلد الوصول', carValue: 'قيمة السيارة (دولار)', age: 'عمر السيارة', newCar: 'جديدة (≤3 سنوات)', oldCar: 'مستعملة (>3 سنوات)', engine: 'سعة المحرك (سم³)', power: 'قدرة المحرك (حصان)', purpose: 'نوع الاستيراد', personal: 'استخدام شخصي (≤160 حصان)', commercial: 'تجاري / >160 حصان', calc: 'احسب التقدير',
+    duty: 'رسوم جمركية', vat: 'ضريبة القيمة المضافة', excise: 'ضريبة الاستهلاك', recycling: 'رسوم إعادة التدوير', subtotal: 'إجمالي الضرائب (تقدير)', total: 'التكلفة الإجمالية (تقدير)', totalNote: 'قيمة السيارة + الضرائب (دون الشحن والتأمين)',
+    recycNote: 'تعتمد رسوم إعادة التدوير على المحرك والقدرة والعمر والاستخدام، وتدفع بشكل منفصل ولا يمكن خصمها. تؤكد الجمارك المبلغ الدقيق.',
+    sTitle: 'حاسبة تكلفة الشحن البحري', sDesc: 'قدّر تكلفة الشحن البحري من الصين إلى الموانئ الرئيسية حول العالم — مع روابط لمنصات أسعار حية.',
+    sH1: 'تحقق من تكلفة الشحن التقريبية من الصين', sIntro: 'اختر المنطقة والميناء لمشاهدة نطاق سعر الحاوية النموذجي ومدة الشحن. استخدم الروابط أدناه للسعر الحالي.',
+    region: 'منطقة الوصول', port: 'ميناء الوصول', container: 'حجم الحاوية', c20: 'حاوية 20 قدم', c40: 'حاوية 40 قدم', getFreight: 'اعرض التقدير',
+    low: 'من', high: 'إلى', transit: 'مدة الشحن', perCar: 'التكلفة التقريبية للسيارة', perCarNote: 'بناء على ~2 سيارة في 20 قدم / ~3 سيارات في 40 قدم (قد يختلف الشحن بالroll-on أو المشترك)',
+    liveTitle: 'تحقق من أسعار الشحن الحية', liveDesc: 'تتغير أسعار الحاويات أسبوعيا. استخدم هذه المنصات لمعرفة السعر الحالي لمسارك:',
+    shipNote: 'السعر يشمل الشحن البحري فقط دون الرسوم الإضافية والتفريغ والجمارك والتأمين. تأكد من وكيل الشحن قبل الحجز.',
+  },
+  fr: {
+    back: "Retour à l'accueil", tools: 'Outils et guides', disclaimer: 'Les chiffres sont des estimations indicatives issues de sources publiques (vérifiées 12-2026), pour la planification budgétaire uniquement — pas un devis. Les droits, taxes et frais réels sont déterminés par les douanes de destination et le transporteur au moment de l\'expédition.',
+    cTitle: 'Calculateur de droits et taxes à l\'import de voitures', cDesc: 'Estimez le coût total d\'importation d\'une voiture dans votre pays — droits de douane, TVA, accise et taxe de recyclage.',
+    cH1: 'Estimez les taxes d\'import en quelques minutes', cIntro: 'Choisissez le pays de destination et saisissez les données du véhicule. Le calculateur donne une ventilation approximative des principaux droits. Les montants finaux sont fixés par les douanes locales.',
+    country: 'Pays de destination', carValue: 'Valeur du véhicule (USD)', age: 'Âge du véhicule', newCar: 'Neuf (≤3 ans)', oldCar: 'Occasion (>3 ans)', engine: 'Cylindrée (cm³)', power: 'Puissance (ch)', purpose: 'Type d\'import', personal: 'Usage personnel (≤160 ch)', commercial: 'Commercial / >160 ch', calc: 'Calculer',
+    duty: 'Droits de douane', vat: 'TVA / taxe de vente', excise: 'Accise', recycling: 'Taxe de recyclage', subtotal: 'Droits et taxes (est.)', total: 'Coût total estimé', totalNote: 'Valeur du véhicule + taxes (hors fret et assurance)',
+    recycNote: 'La taxe de recyclage dépend du moteur, de la puissance, de l\'âge et de l\'usage ; elle se paie séparément et n\'est pas déductible. Les douanes confirment le montant exact.',
+    sTitle: 'Estimateur de fret maritime', sDesc: 'Estimez le coût du transport maritime depuis la Chine vers les principaux ports mondiaux — avec liens vers des plateformes de tarifs en temps réel.',
+    sH1: 'Vérifiez le fret maritime approximatif depuis la Chine', sIntro: 'Choisissez une région et un port pour voir une plage de tarif conteneur et un délai typiques. Cliquez sur un lien de tarif en direct pour le prix actuel.',
+    region: 'Région de destination', port: 'Port de destination', container: 'Taille du conteneur', c20: 'Conteneur 20 pieds', c40: 'Conteneur 40 pieds', getFreight: 'Afficher l\'estimation',
+    low: 'Min', high: 'Max', transit: 'Délai de transit', perCar: 'Coût approx. par véhicule', perCarNote: 'Sur la base de ~2 voitures par 20 pi / ~3 par 40 pi (roulier ou groupage peuvent différer)',
+    liveTitle: 'Consulter les tarifs en direct', liveDesc: 'Les tarifs conteneurs changent chaque semaine. Utilisez ces plateformes pour le prix actuel de votre trajet :',
+    shipNote: 'Le tarif couvre uniquement le fret maritime, hors surcharges, manutention, douanes et assurance. Confirmez auprès de votre transitaire avant réservation.',
+  },
+  es: {
+    back: 'Volver al inicio', tools: 'Herramientas y guías', disclaimer: 'Las cifras son estimaciones orientativas de fuentes públicas (verificado 12-2026), solo para planificación presupuestaria, no constituyen una cotización. Los aranceles, tasas y fletes reales los determina la aduana de destino y el transportista al momento del envío.',
+    cTitle: 'Calculadora de aranceles e impuestos de importación de coches', cDesc: 'Estima el coste total de importar un coche a tu país — arancel, IVA, impuesto de consumo y tasa de reciclaje.',
+    cH1: 'Calcula los impuestos de importación en minutos', cIntro: 'Selecciona el país de destino e introduce los datos del vehículo. La calculadora ofrece un desglose aproximado de los principales impuestos. Los importes finales los fija la aduana local.',
+    country: 'País de destino', carValue: 'Valor del vehículo (USD)', age: 'Antigüedad', newCar: 'Nuevo (≤3 años)', oldCar: 'Usado (>3 años)', engine: 'Cilindrada (cc)', power: 'Potencia (CV)', purpose: 'Tipo de importación', personal: 'Uso personal (≤160 CV)', commercial: 'Comercial / >160 CV', calc: 'Calcular',
+    duty: 'Arancel de importación', vat: 'IVA / impuesto de ventas', excise: 'Impuesto de consumo', recycling: 'Tasa de reciclaje', subtotal: 'Impuestos y tasas (est.)', total: 'Coste total estimado', totalNote: 'Valor del vehículo + impuestos (sin flete ni seguro)',
+    recycNote: 'La tasa de reciclaje depende de motor, potencia, antigüedad y uso; se paga aparte y no es deducible. La aduana confirma el importe exacto.',
+    sTitle: 'Calculadora de flete marítimo', sDesc: 'Estima el coste del transporte marítimo desde China a los principales puertos del mundo — con enlaces a plataformas de tarifas en tiempo real.',
+    sH1: 'Consulta el flete marítimo aproximado desde China', sIntro: 'Elige una región y un puerto para ver un rango de tarifa de contenedor y un plazo típicos. Usa los enlaces inferiores para el precio actual.',
+    region: 'Región de destino', port: 'Puerto de destino', container: 'Tamaño del contenedor', c20: 'Contenedor 20 pies', c40: 'Contenedor 40 pies', getFreight: 'Mostrar estimación',
+    low: 'Mín', high: 'Máx', transit: 'Tránsito', perCar: 'Coste aprox. por coche', perCarNote: 'Basado en ~2 coches por 20 pies / ~3 por 40 pies (el ro-ro o consolidado puede variar)',
+    liveTitle: 'Consulta tarifas en directo', liveDesc: 'Las tarifas de contenedor cambian cada semana. Usa estas plataformas para el precio actual de tu ruta:',
+    shipNote: 'La tarifa cubre solo el flete marítimo, sin recargos, manipulación, aduanas ni seguro. Confirma con tu transitario antes de reservar.',
+  },
+  pt: {
+    back: 'Voltar ao início', tools: 'Ferramentas e guias', disclaimer: 'Os valores são estimativas indicativas de fontes públicas (verificado 12-2026), apenas para planeamento orçamental, não constituindo uma cotação. Os impostos, taxas e fretes reais são determinados pela alfândega de destino e pela transportadora no momento do envio.',
+    cTitle: 'Calculadora de impostos de importação de carros', cDesc: 'Estime o custo total de importar um carro para o seu país — imposto de importação, IVA, imposto de consumo e taxa de reciclagem.',
+    cH1: 'Calcule os impostos de importação em minutos', cIntro: 'Escolha o país de destino e informe os dados do veículo. A calculadora apresenta uma estimativa dos principais impostos. Os valores finais são definidos pela alfândega local.',
+    country: 'País de destino', carValue: 'Valor do veículo (USD)', age: 'Idade do veículo', newCar: 'Novo (≤3 anos)', oldCar: 'Usado (>3 anos)', engine: 'Cilindrada (cc)', power: 'Potência (cv)', purpose: 'Tipo de importação', personal: 'Uso pessoal (≤160 cv)', commercial: 'Comercial / >160 cv', calc: 'Calcular',
+    duty: 'Imposto de importação', vat: 'IVA / imposto de vendas', excise: 'Imposto de consumo', recycling: 'Taxa de reciclagem', subtotal: 'Impostos e taxas (est.)', total: 'Custo total estimado', totalNote: 'Valor do veículo + impostos (sem frete e seguro)',
+    recycNote: 'A taxa de reciclagem depende de motor, potência, idade e uso; é paga separadamente e não é dedutível. A alfândega confirma o valor exato.',
+    sTitle: 'Calculadora de frete marítimo', sDesc: 'Estime o custo do transporte marítimo da China para os principais portos do mundo — com links para plataformas de taxas em tempo real.',
+    sH1: 'Consulte o frete marítimo aproximado da China', sIntro: 'Escolha uma região e um porto para ver uma faixa de tarifa de contêiner e um prazo típicos. Use os links abaixo para o preço atual.',
+    region: 'Região de destino', port: 'Porto de destino', container: 'Tamanho do contêiner', c20: 'Contêiner 20 pés', c40: 'Contêiner 40 pés', getFreight: 'Mostrar estimativa',
+    low: 'Mín', high: 'Máx', transit: 'Trânsito', perCar: 'Custo aprox. por carro', perCarNote: 'Com base em ~2 carros por 20 pés / ~3 por 40 pés (roll-on ou consolidado podem variar)',
+    liveTitle: 'Consulte taxas em tempo real', liveDesc: 'As taxas de contêiner mudam toda semana. Use estas plataformas para o preço atual da sua rota:',
+    shipNote: 'A tarifa cobre apenas o frete marítimo, sem sobretaxas, movimentação, alfândega e seguro. Confirme com seu agente de carga antes de reservar.',
+  },
+  it: {
+    back: 'Torna alla home', tools: 'Strumenti e guide', disclaimer: 'Le cifre sono stime indicative tratte da fonti pubbliche (verificate 12-2026), solo per la pianificazione del budget, non costituiscono un preventivo. Dazi, tasse e noli reali sono determinati dalla dogana di destinazione e dal vettore al momento della spedizione.',
+    cTitle: 'Calcolatore di dazi e tasse sull\'import di auto', cDesc: 'Stima il costo totale di importazione di un\'auto nel tuo Paese — dazio doganale, IVA, accisa e tassa di riciclaggio.',
+    cH1: 'Calcola le tasse di importazione in pochi minuti', cIntro: 'Seleziona il Paese di destinazione e inserisci i dati del veicolo. Il calcolatore mostra una ripartizione approssimativa delle principali tasse. Gli importi finali sono stabiliti dalla dogana locale.',
+    country: 'Paese di destinazione', carValue: 'Valore del veicolo (USD)', age: 'Età del veicolo', newCar: 'Nuovo (≤3 anni)', oldCar: 'Usato (>3 anni)', engine: 'Cilindrata (cc)', power: 'Potenza (CV)', purpose: 'Tipo di importazione', personal: 'Uso personale (≤160 CV)', commercial: 'Commerciale / >160 CV', calc: 'Calcola',
+    duty: 'Dazio doganale', vat: 'IVA / imposta sulle vendite', excise: 'Accisa', recycling: 'Tassa di riciclaggio', subtotal: 'Tasse e oneri (stima)', total: 'Costo totale stimato', totalNote: 'Valore del veicolo + tasse (esclusi nolo e assicurazione)',
+    recycNote: 'La tassa di riciclaggio dipende da motore, potenza, età e uso; si paga separatamente e non è detraibile. La dogana conferma l\'importo esatto.',
+    sTitle: 'Calcolatore del nolo marittimo', sDesc: 'Stima il costo del trasporto marittimo dalla Cina verso i principali porti mondiali — con link a piattaforme di tariffe in tempo reale.',
+    sH1: 'Verifica il nolo marittimo approssimativo dalla Cina', sIntro: 'Scegli una regione e un porto per vedere una tipica fascia di tarifa container e un tempo di transito. Usa i link sotto per il prezzo attuale.',
+    region: 'Regione di destinazione', port: 'Porto di destinazione', container: 'Dimensione container', c20: 'Container 20 piedi', c40: 'Container 40 piedi', getFreight: 'Mostra stima',
+    low: 'Min', high: 'Max', transit: 'Transito', perCar: 'Costo approx. per auto', perCarNote: 'Basato su ~2 auto per 20 piedi / ~3 per 40 piedi (roll-on o raggruppamento possono variare)',
+    liveTitle: 'Consulta le tariffe in tempo reale', liveDesc: 'Le tariffe dei container cambiano ogni settimana. Usa queste piattaforme per il prezzo attuale della tua rotta:',
+    shipNote: 'La tarifa copre solo il nolo marittimo, esclusi sovratasse, movimentazione, dogane e assicurazione. Conferma con lo spedizioniere prima di prenotare.',
+  },
+  de: {
+    back: 'Zurück zur Startseite', tools: 'Tools & Ratgeber', disclaimer: 'Die Zahlen sind richtungsweisende Schätzungen aus öffentlichen Quellen (geprüft 12-2026), nur zur Budgetplanung, kein Angebot. Tatsächliche Zölle, Gebühren und Frachten werden von der Zielzollbehörde und dem Spediteur zum Versandzeitpunkt festgelegt.',
+    cTitle: 'Rechner für Autozölle und -steuern', cDesc: 'Schätzen Sie die Gesamtkosten der Einfuhr eines Autos in Ihr Land — Zoll, MwSt., Verbrauchsteuer und Recyclinggebühr.',
+    cH1: 'Berechnen Sie Ihre Einfuhrsteuern in Minuten', cIntro: 'Wählen Sie das Bestimmungsland und geben Sie die Fahrzeugdaten ein. Der Rechner zeigt eine grobe Aufschlüsselung der wichtigsten Steuern. Endbeträge setzt der örtliche Zoll fest.',
+    country: 'Bestimmungsland', carValue: 'Fahrzeugwert (USD)', age: 'Fahrzeugalter', newCar: 'Neu (≤3 Jahre)', oldCar: 'Gebraucht (>3 Jahre)', engine: 'Hubraum (cm³)', power: 'Leistung (PS)', purpose: 'Einfuhrart', personal: 'Eigenbedarf (≤160 PS)', commercial: 'Gewerblich / >160 PS', calc: 'Berechnen',
+    duty: 'Einfuhrzoll', vat: 'MwSt. / Verkaufssteuer', excise: 'Verbrauchsteuer', recycling: 'Recyclinggebühr', subtotal: 'Steuern und Gebühren (Schätzung)', total: 'Geschätzte Gesamtkosten', totalNote: 'Fahrzeugwert + Steuern (ohne Fracht und Versicherung)',
+    recycNote: 'Die Recyclinggebühr hängt von Motor, Leistung, Alter und Nutzung ab, wird getrennt erhoben und ist nicht absetzbar. Der genaue Betrag wird vom Zoll bestätigt.',
+    sTitle: 'Sefracht-Kostenrechner', sDesc: 'Schätzen Sie die Seefracht von China in große Häfen weltweit — mit Links zu Plattformen für aktuelle Raten.',
+    sH1: 'Prüfen Sie die ungefähre Seefracht aus China', sIntro: 'Wählen Sie Region und Hafen, um eine typische Container-Rate und Transitzeit zu sehen. Nutzen Sie die Links unten für den aktuellen Preis.',
+    region: 'Bestimmungsregion', port: 'Bestimmungshafen', container: 'Containergröße', c20: '20-Fuß-Container', c40: '40-Fuß-Container', getFreight: 'Schätzung anzeigen',
+    low: 'Von', high: 'Bis', transit: 'Transitzeit', perCar: 'Ca. Kosten pro Auto', perCarNote: 'Basierend auf ~2 Autos pro 20 Fuß / ~3 pro 40 Fuß (RoRo oder Sammelgut abweichend)',
+    liveTitle: 'Aktuelle Frachtraten prüfen', liveDesc: 'Containerraten ändern sich wöchentlich. Nutzen Sie diese Plattformen für den aktuellen Preis Ihrer Route:',
+    shipNote: 'Der Preis deckt nur die Seefracht ab, ohne Zuschläge, Umschlag, Zoll und Versicherung. Bestätigen Sie vor der Buchung mit Ihrem Spediteur.',
+  },
+}
+
+export const ui = U

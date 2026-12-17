@@ -105,13 +105,20 @@ function jsonLd(d, code) {
   return JSON.stringify(obj, null, 2)
 }
 
-function snapshotHtml(d) {
+function snapshotHtml(d, code) {
   const services = d.services.map((s) => `          <li>${esc(s)}</li>`).join('\n')
   const contacts = d.contacts.map((c) => `        <p>${esc(c)}</p>`).join('\n')
   const nav = d.nav.map((n, i) => {
     const hrefs = ['/#home', '/#about', '/#process', '/#cars', '/#parts', '/#news', '/#contact']
     return `          <a href="${hrefs[i] || '/'}">${esc(n)}</a>`
   }).join(' |\n')
+  // 工具与文章内链（指向该语言的独立静态子页），供搜索引擎抓取时用。
+  const prefix = code === 'en' ? '' : `/${code}`
+  const toolLinks = [
+    `          <a href="${prefix}/tools/duty-calculator/">${esc(d.calcLink || (code === 'zh' ? '进口税费计算器' : 'Import Duty Calculator'))}</a>`,
+    `          <a href="${prefix}/tools/shipping/">${esc(d.shipLink || (code === 'zh' ? '海运费查询' : 'Sea Freight Estimator'))}</a>`,
+    `          <a href="${prefix}/blog/">${esc(d.blogLink || (code === 'zh' ? '行业政策文章' : 'Industry Articles'))}</a>`,
+  ].join(' |\n')
   return `      <div class="seo-snapshot">
         <h1>${esc(d.h1)}</h1>
         <p>${esc(d.lead)}</p>
@@ -129,6 +136,10 @@ ${contacts}
         <h2>${esc(d.navTitle)}</h2>
         <nav>
 ${nav}
+        </nav>
+        <h2>${esc(d.toolsTitle || (code === 'zh' ? '免费工具与指南' : 'Free Tools & Guides'))}</h2>
+        <nav>
+${toolLinks}
         </nav>
       </div>`
 }
@@ -172,7 +183,7 @@ ${jsonLd(d, code)}
   </head>
   <body>
     <div id="root">
-${snapshotHtml(d)}
+${snapshotHtml(d, code)}
     </div>
   </body>
 </html>

@@ -41,9 +41,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // 跳转到该语言的独立静态页。整页导航让搜索引擎能抓到对应语言的页面内容；
     // 附 ?lang= 兼容开发环境（无子目录静态页）并保留当前区块锚点。
     try { localStorage.setItem(STORAGE_KEY, l) } catch { /* ignore */ }
-    const base = import.meta.env.BASE_URL || '/'
+    // 站点部署在域名根路径，用绝对路径；从 /ru/ 或 /ru/tools/ 等子目录跳转都正确。
     const hash = window.location.hash || ''
-    const dest = l === 'en' ? base : `${base.replace(/\/$/, '')}/${l}/`
+    const dest = l === 'en' ? '/' : `/${l}/`
     window.location.assign(`${dest}?lang=${l}${hash}`)
   }
 

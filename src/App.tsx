@@ -8,6 +8,7 @@ import { Process } from '@/sections/Process'
 import { Cars } from '@/sections/Cars'
 import { Parts } from '@/sections/Parts'
 import { News } from '@/sections/News'
+import { ToolsTeaser } from '@/sections/ToolsTeaser'
 import { Contact } from '@/sections/Contact'
 import { Footer } from '@/sections/Footer'
 
@@ -25,6 +26,7 @@ function App() {
               <Process />
               <Cars />
               <Parts />
+              <ToolsTeaser />
               <News />
               <Contact />
             </main>
