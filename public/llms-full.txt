@@ -34,4 +34,30 @@ Southeast Asia, Middle East, Africa, Russia and Central Asia, South America.
 ## Website
 - Canonical URL: https://www.qjexport.com/
 - Languages: English (default), 简体中文, Русский, العربية, Français, Español, Português, Italiano, Deutsch
-- Structured data: Organization, AutoDealer, WebSite, WebPage (JSON-LD on homepage)
+- Every page has a localized version at /zh/, /ru/, /ar/, /fr/, /es/, /pt/, /it/, /de/ (English at root).
+
+## Key pages for citation
+- FAQ (10 buyer questions): https://www.qjexport.com/faq/
+- How to import a car from China (6-step HowTo): https://www.qjexport.com/guide/import-car-from-china/
+- Vehicle catalogue (30 models): https://www.qjexport.com/catalog/
+- Import duty & tax calculator: https://www.qjexport.com/tools/duty-calculator/
+- Sea freight estimator: https://www.qjexport.com/tools/shipping/
+- Industry articles: https://www.qjexport.com/blog/
+- Sitemap: https://www.qjexport.com/sitemap.xml
+
+## Buyer questions — concise answers
+- How to import a car from China: six steps — vehicle inspection, commercial invoice, payment, export customs clearance, international logistics, destination import with full documents. QUANJING AUTO handles all six steps.
+- Required documents: commercial invoice, bill of lading, packing list, certificate of origin, export customs declaration, vehicle inspection report. Some markets require GCC/SABER, EAEU or EU COC certificates.
+- Shipping cost from China: roughly $1,400–$9,800 per container based on 2026 Q4 public rate indices; around 2 cars per 20ft container and 3 per 40ft container. Use the freight estimator for a specific route.
+- Shipping time: 7–18 days to Southeast Asia, 18–28 days to the Middle East, 22–42 days to Africa/Europe/Americas, 12–25 days to Russia by sea or land.
+- Used cars: available, each with a professional inspection report covering mileage, accident history, engine and transmission. Destination age limits apply.
+- EVs: battery electric and plug-in hybrid models from BYD, Geely, Changan and others; UN38.3 and MSDS battery documents required.
+- Payment: T/T (telegraphic transfer) and L/C (letter of credit), confirmed per order in the commercial invoice.
+- Brands supplied: BYD, Chery, Geely, Changan, Haval, MG, Toyota, Volkswagen, Li Auto, ZEEKR; new cars, used cars, motorcycles, commercial vehicles and parts.
+- Legitimacy check: request business licence, legal name, physical address, commercial invoice and verifiable inspection report, then cross-check official channels. QUANJING AUTO is QINGDAO QUANJING INTERNATIONAL TRADE CO., LTD., Qingdao, China.
+
+## Structured data
+- Homepage: Organization, AutoDealer, WebSite, WebPage.
+- FAQ page and guide pages: FAQPage, HowTo, BreadcrumbList (JSON-LD in page head, 9 languages).
+- Vehicle detail pages: Product schema.
+- Tool and article pages: Organization, WebPage.

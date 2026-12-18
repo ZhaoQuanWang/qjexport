@@ -1,6 +1,7 @@
-import { Calculator, Ship, ArrowUpRight } from 'lucide-react'
+import { Calculator, Ship, ArrowUpRight, HelpCircle, BookOpen } from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { useLanguage } from '@/i18n/LanguageContext'
+import { geoLinks } from '@/data/geoLinks'
 import type { Lang } from '@/i18n/translations'
 
 // 首页工具入口文案（精简，仅本区块使用），避免改动全局 Dict 类型。
@@ -92,16 +93,19 @@ export function ToolsTeaser() {
   const root = lang === 'en' ? '/' : `/${lang}/`
   const href = (sub: string) => `${root}${sub}`
 
+  const g = geoLinks[lang]
   const cards = [
     { icon: Calculator, title: t.calcTitle, desc: t.calcDesc, to: href('tools/duty-calculator/') },
     { icon: Ship, title: t.shipTitle, desc: t.shipDesc, to: href('tools/shipping/') },
+    { icon: BookOpen, title: g.guideTitle, desc: g.guideDesc, to: href('guide/import-car-from-china/') },
+    { icon: HelpCircle, title: g.faqTitle, desc: g.faqDesc, to: href('faq/') },
   ]
 
   return (
     <section id="tools" className="border-t border-slate-200 bg-white py-28 sm:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.eyebrow} title={t.title} desc={t.desc} />
-        <div className="mt-14 grid gap-7 md:grid-cols-2">
+        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, desc, to }) => (
             <a key={to} href={to} className="group flex flex-col rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 transition-all hover:-translate-y-1 hover:border-brand-500/60 hover:shadow-lg">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-500/10 text-brand-600">

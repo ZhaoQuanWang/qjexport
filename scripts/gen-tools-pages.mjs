@@ -251,12 +251,34 @@ function articleBody(code, a) {
 </div></main>`
 }
 
-function jsonLd(code, title, desc, url) {
+function jsonLd(code, title, desc, url, opts = {}) {
+  const { type = 'WebPage', datePublished, dateModified, keywords } = opts
+  const page = {
+    '@type': type,
+    url, name: title, description: desc, inLanguage: code,
+    isPartOf: { '@id': `${D}${lp(code)}/#website` },
+    publisher: { '@id': `${D}${lp(code)}/#organization` },
+  }
+  if (datePublished) {
+    page.datePublished = datePublished
+    page.dateModified = dateModified || datePublished
+    page.author = { '@id': `${D}${lp(code)}/#organization` }
+    page.articleSection = 'Car export market guide'
+  }
+  if (keywords) page.keywords = keywords
+  const crumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${D}${lp(code)}/` },
+      { '@type': 'ListItem', position: 2, name: title, item: url },
+    ],
+  }
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${D}${lp(code)}/#organization`, name: brand.nameEn, alternateName: brand.nameZh, url: `${D}${lp(code)}/`, logo: brand.logo },
-      { '@type': 'WebPage', url, name: title, description: desc, inLanguage: code, isPartOf: { '@id': `${D}${lp(code)}/#website` }, publisher: { '@id': `${D}${lp(code)}/#organization` } },
+      page,
+      crumb,
     ],
   }, null, 2)
 }
@@ -306,7 +328,9 @@ for (const code of codes) {
     currentSub = sub
     writePage(`${dir}${sub}/index.html`, makeHtml({
       code, sub, title: `${a.title} | ${brand.shortEn}`, desc: a.summary, keywords: a.keywords, body: articleBody(code, a),
-      schema: jsonLd(code, a.title, a.summary, codeUrl(code, sub)),
+      schema: jsonLd(code, a.title, a.summary, codeUrl(code, sub), {
+        type: 'BlogPosting', datePublished: a.date, dateModified: '2026-12-18', keywords: a.keywords,
+      }),
     })); count++
   }
 }

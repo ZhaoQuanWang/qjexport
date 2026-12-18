@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { brand, contact, carCategories } from '@/data/site'
+import { geoLinks } from '@/data/geoLinks'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useQrModal } from '@/components/QrModal'
 import type { Dict } from '@/i18n/translations'
@@ -15,8 +16,10 @@ const navKeys: { key: keyof Dict['nav']; href: string }[] = [
 ]
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const { openQr } = useQrModal()
+  const root = lang === 'en' ? '/' : `/${lang}/`
+  const g = geoLinks[lang]
 
   return (
     <footer className="relative z-10 overflow-hidden bg-[#0d1b2e] text-slate-300">
@@ -39,7 +42,7 @@ export function Footer() {
       </div>
 
       {/* 多列信息 */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <div className="flex items-center gap-3">
             <img src={brand.logo} alt="公司标识" className="h-12 w-auto max-w-[130px] object-contain" loading="lazy" decoding="async" />
@@ -72,6 +75,27 @@ export function Footer() {
             ))}
             <li>
               <a href="#parts" className="text-sm text-slate-400 transition-colors hover:text-blue-400">{t.cars.title === '车辆展示' ? '汽车配件' : t.parts.title}</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-bold tracking-wide text-white">{g.eyebrow}</h3>
+          <ul className="mt-5 space-y-3">
+            <li>
+              <a href={`${root}faq/`} className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                {g.faqTitle}
+              </a>
+            </li>
+            <li>
+              <a href={`${root}guide/import-car-from-china/`} className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                {g.guideTitle}
+              </a>
+            </li>
+            <li>
+              <a href={`${root}blog/`} className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                {t.nav.news}
+              </a>
             </li>
           </ul>
         </div>
