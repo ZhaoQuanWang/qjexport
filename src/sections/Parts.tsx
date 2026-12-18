@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { useLanguage } from '@/i18n/LanguageContext'
 import type { Lang } from '@/i18n/translations'
-import { products } from '@/data/products'
+import { products, thumbOf } from '@/data/products'
 
 const L: Record<Lang, { viewAll: string; priceNote: string }> = {
   zh: { viewAll: '查看全部配件', priceNote: '出口参考价' },
@@ -38,7 +38,7 @@ export function Parts() {
             >
               <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                 <img
-                  src={p.image}
+                  src={thumbOf(p.image)}
                   alt={lang === 'zh' ? p.nameZh : p.name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"

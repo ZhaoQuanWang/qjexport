@@ -189,6 +189,7 @@ ${hreflangTags(code)}
     <meta name="twitter:description" content="${esc(d.description)}" />
     <meta name="twitter:image" content="${esc(brand.ogImage)}" />
     <meta name="theme-color" content="#162f3e" />
+    <link rel="preload" as="image" href="/images/hero/hero-01.webp" media="(min-width: 768px)" fetchpriority="high" />
     <!-- Visually hide the SEO static snapshot to prevent flash-of-text before React mounts; kept in DOM for crawlers. -->
     <style>.seo-snapshot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;-webkit-clip-path:inset(50%)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}</style>
 <script type="application/ld+json">

@@ -12,6 +12,15 @@
 // 相对路径会导致图片 404；同时便于 Node 生成脚本直接 import 本文件。
 const img = (p) => `/images/${p}`
 
+/**
+ * 列表卡片用的轻量缩略图路径。原图 1200px 用于详情页，卡片只需 640px。
+ * 映射: /images/cars/new/new-01.webp -> /images/thumb/cars__new__new-01.webp
+ */
+export const thumbOf = (image) => {
+  const rel = image.replace(/^\/?images\//, '')
+  return `/images/thumb/${rel.replace(/\//g, '__')}`
+}
+
 export const products = [
   // ========== 二手车（中国品牌准新车/二手车，8 款）==========
   {

@@ -14,6 +14,7 @@ src = src.replace(/export type Product = \{[\s\S]*?\n\}\n/g, '')
 
 // 2) 擦除函数参数与返回值类型注解
 src = src.replace(/\(p: string\)/g, '(p)')
+src = src.replace(/\(image: string\): string/g, '(image)')
 src = src.replace(/\(cat: Category\)/g, '(cat)')
 src = src.replace(/\(id: string\)/g, '(id)')
 src = src.replace(/: Product\[\]/g, '')

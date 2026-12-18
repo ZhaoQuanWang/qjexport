@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { useLanguage } from '@/i18n/LanguageContext'
 import type { Lang } from '@/i18n/translations'
-import { products, categoryMeta, type Category } from '@/data/products'
+import { products, categoryMeta, thumbOf, type Category } from '@/data/products'
 
 // 板块文案（精简，仅本区块使用）
 const L: Record<Lang, { viewAll: string; hot: string; quote: string; priceNote: string; prev: string; next: string }> = {
@@ -88,7 +88,7 @@ export function Cars() {
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                       <img
-                        src={p.image}
+                        src={thumbOf(p.image)}
                         alt={lang === 'zh' ? p.nameZh : p.name}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
