@@ -10,26 +10,15 @@ type LanguageCtx = {
 }
 
 const Ctx = createContext<LanguageCtx | null>(null)
-// 换用新键：旧版曾把中文写入 localStorage，导致老访客进来仍是中文界面。
-// 新键让所有人首次访问都拿到默认英文；之后手动切换的选择会正常记住。
-const STORAGE_KEY = 'qj-site-lang-v2'
 
 function detectInitial(): Lang {
-  // 1) 独立语言路径优先，例如 /ru/ 、/ar/ （供搜索引擎抓取的静态页）
+  // 语言完全由 URL 语言子目录决定（/zh/、/ru/ 等静态页）。
+  // 根路径一律英文：不读取 localStorage，也不理会 ?lang= 旧链接，
+  // 这样老访客或被分享的链接都不会把英文首页变成中文。
   try {
     const first = window.location.pathname.split('/').filter(Boolean)[0] as Lang | undefined
     if (first && translations[first]) return first
   } catch { /* ignore */ }
-  // 2) 兼容旧的 ?lang= 参数链接
-  try {
-    const fromUrl = new URLSearchParams(window.location.search).get('lang') as Lang | null
-    if (fromUrl && translations[fromUrl]) return fromUrl
-  } catch { /* ignore */ }
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY) as Lang | null
-    if (saved && translations[saved]) return saved
-  } catch { /* ignore */ }
-  // 面向海外客户，首次访问默认英文；用户手动切换后由 localStorage 记住选择
   return 'en'
 }
 
@@ -40,7 +29,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (l === lang) return
     // 跳转到该语言的独立静态页。整页导航让搜索引擎能抓到对应语言的页面内容；
     // 附 ?lang= 兼容开发环境（无子目录静态页）并保留当前区块锚点。
-    try { localStorage.setItem(STORAGE_KEY, l) } catch { /* ignore */ }
     // 站点部署在域名根路径，用绝对路径；从 /ru/ 或 /ru/tools/ 等子目录跳转都正确。
     const hash = window.location.hash || ''
     const dest = l === 'en' ? '/' : `/${l}/`
@@ -48,7 +36,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, lang) } catch { /* ignore */ }
     const rtl = languages.find((l) => l.code === lang)?.rtl ?? false
     document.documentElement.lang = lang
     document.documentElement.dir = rtl ? 'rtl' : 'ltr'
